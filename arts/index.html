@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Test — Arts &amp; Humanities</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-mark">P</div>
+    <div>
+      <h1 class="brand-title">Project Test</h1>
+      <div class="brand-sub">Arts &amp; Humanities - self-paced MCQ practice, reshuffled every attempt</div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ================= SETUP SCREEN ================= -->
+  <div id="setupScreen" class="card">
+    <p class="eyebrow">New attempt</p>
+    <h2>Set up your test</h2>
+    <p class="muted">Pick a subject and chapter, a difficulty, and how many questions you want. The question order - and the position of the correct answer within each question - is reshuffled fresh every single time.</p>
+
+    <div class="field-group">
+      <div class="field-label"><span class="num">1</span> Subject</div>
+      <select class="chip-select" id="subjectSelect"></select>
+    </div>
+
+    <div class="field-group">
+      <div class="field-label"><span class="num">2</span> Chapter</div>
+      <select class="chip-select" id="chapterSelect"></select>
+    </div>
+
+    <div class="field-group">
+      <div class="field-label"><span class="num">3</span> Difficulty</div>
+      <div class="diff-row" id="diffRow"></div>
+    </div>
+
+    <div class="field-group">
+      <div class="field-label"><span class="num">4</span> Number of questions</div>
+      <div class="count-row">
+        <input type="range" id="countSlider" min="1" max="50" value="10">
+        <div class="count-display" id="countDisplay">10</div>
+      </div>
+    </div>
+
+    <button class="start-btn" id="startBtn">Start Test</button>
+    <div class="stock-note" id="stockNote"></div>
+  </div>
+
+  <!-- ================= QUIZ SCREEN ================= -->
+  <div id="quizScreen" class="card hidden">
+    <div class="quiz-meta">
+      <span class="qnum" id="qCounter">Question 1 / 10</span>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <span class="diff-pill" id="qDiffPill">easy</span>
+    </div>
+    <div class="q-text" id="qText"></div>
+    <div class="options" id="optionsWrap"></div>
+    <div class="nav-row">
+      <button class="nav-btn" id="prevBtn">← Previous</button>
+      <button class="nav-btn primary" id="nextBtn">Next →</button>
+    </div>
+  </div>
+
+  <!-- ================= RESULTS SCREEN ================= -->
+  <div id="resultsScreen" class="card hidden">
+    <p class="eyebrow">Attempt complete</p>
+    <h2>Your results</h2>
+    <div class="score-hero">
+      <div class="score-dial"><div class="pct" id="scorePct">0%</div><div class="lbl">score</div></div>
+      <div>
+        <div id="scoreSummary" style="font-size:15px; color:var(--ink); font-weight:600;"></div>
+        <div class="muted" id="scoreBreakdown" style="margin-top:6px;"></div>
+      </div>
+    </div>
+    <div id="reviewList"></div>
+    <button class="start-btn" id="retryBtn" style="margin-top:24px;">Take another test</button>
+  </div>
+
+</div>
+
+<!-- Shared bank that every chapter file pushes its questions into -->
+<script>window.QUESTION_BANK = [];</script>
+
+<!-- One file per CHAPTER, grouped in folders by subject. Add a new
+     <script> line here every time you add a new chapter file. -->
+<script src="questions/history/_template.js"></script>
+<script src="questions/political-science/_template.js"></script>
+<script src="questions/geography/_template.js"></script>
+<script src="questions/economics/_template.js"></script>
+<script src="questions/sociology/_template.js"></script>
+<script src="questions/psychology/_template.js"></script>
+
+<!-- App logic, reads window.QUESTION_BANK once all subject files above have loaded -->
+<script src="app.js"></script>
+</body>
+</html>

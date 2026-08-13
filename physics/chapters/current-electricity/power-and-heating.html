@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Power, Energy &amp; Heating - Project Physics</title>
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../../index.html"><span class="brand-mark">P</span> Project Physics</a>
+    <div class="crumbs">
+      <a href="../../../index.html">Home</a><span class="sep">/</span>
+      <a href="../../units/current-electricity.html">Current Electricity</a><span class="sep">/</span>
+      Chapter 5
+    </div>
+  </div>
+</div>
+
+<div class="wrap-narrow">
+
+  <div class="chapter-header">
+    <span class="pill">Chapter 5 of 5</span>
+    <h1>Electrical Power, Energy &amp; Heating</h1>
+    <p class="lede">Why a resistor gets hot, how to read the "60 W" printed on a bulb, and
+    why fairy lights wired in series go dark together the instant one bulb fails.</p>
+  </div>
+
+  <div class="toc">
+    <h2>In this chapter</h2>
+    <ol>
+      <li><a href="#joule">Joule heating</a></li>
+      <li><a href="#power">Electrical power</a></li>
+      <li><a href="#bulbs">Series vs. parallel bulbs</a></li>
+      <li><a href="#energy">Energy, kWh &amp; power rating</a></li>
+      <li><a href="#check">Check yourself</a></li>
+    </ol>
+  </div>
+
+  <!-- ============ 1. JOULE HEATING ============ -->
+  <section class="concept" id="joule">
+    <h2><span class="idx">01</span> Joule heating</h2>
+    <p>Electrons drifting through a resistor don't move freely - they're constantly
+    colliding with the fixed ions of the material. Each collision hands over a bit of the
+    energy the electron picked up from the electric field, making the ions vibrate more
+    violently. That's heat.</p>
+
+    <div class="definition">
+      <b>Joule heating</b> (the heating effect of current) is the production of heat in a
+      resistor due to the current flowing through it. It's an <b>irreversible</b> process -
+      the heat doesn't spontaneously turn back into electrical energy.
+    </div>
+
+    <div class="formula-box">
+      H = I² R t = V I t = (V² / R) t
+      <span class="unit-note">H in joules if I, R, V, t are in SI units (or divide by 4.18 to get calories).</span>
+    </div>
+
+    <div class="visual">
+      <div class="visual-label">Interactive - heat a resistor</div>
+      <canvas id="heatCanvas"></canvas>
+      <div class="controls">
+        <label>Current I <input type="range" id="heatI" min="0.2" max="4" value="1.5" step="0.1"></label>
+        <span class="readout" id="heatIVal">1.5 A</span>
+        <label>Resistance R <input type="range" id="heatR" min="1" max="20" value="8" step="1"></label>
+        <span class="readout" id="heatRVal">8 Ω</span>
+      </div>
+      <div class="controls">
+        <span>Power dissipated:</span><span class="readout" id="heatPOut">-</span>
+      </div>
+      <div class="credit">Original animation, Project Physics.</div>
+    </div>
+  </section>
+
+  <!-- ============ 2. ELECTRICAL POWER ============ -->
+  <section class="concept" id="power">
+    <h2><span class="idx">02</span> Electrical power</h2>
+    <p><b>Power</b> is simply the rate at which a circuit element converts electrical
+    energy into another form - heat, light, motion.</p>
+
+    <div class="formula-box">
+      P = V I = I² R = V² / R
+      <span class="unit-note">SI unit: watt (W). 1 W = 1 J/s = 1 V × 1 A.</span>
+    </div>
+
+    <div class="visual">
+      <div class="visual-label">Interactive - the power triangle</div>
+      <p style="color:var(--muted); font-size:.92rem; margin-top:0">Fix any two of voltage,
+      current and resistance - the third, and the power, follow automatically.</p>
+      <div class="controls">
+        <label>Voltage V <input type="range" id="triV" min="1" max="24" value="12" step="0.5"></label>
+        <span class="readout" id="triVVal">12 V</span>
+      </div>
+      <div class="controls">
+        <label>Resistance R <input type="range" id="triR" min="1" max="24" value="6" step="0.5"></label>
+        <span class="readout" id="triRVal">6 Ω</span>
+      </div>
+      <div class="controls">
+        <span>⟹ Current I = V/R:</span><span class="readout" id="triIOut">-</span>
+        <span>⟹ Power P = VI:</span><span class="readout" id="triPOut">-</span>
+      </div>
+      <div class="credit">Original interactive, Project Physics.</div>
+    </div>
+
+    <p>This relation is why transmission lines run at very high voltage: for a fixed
+    power P to be delivered, the current needed is I = P/V - push V up, and the current
+    (and the I²R loss wasted heating the wires themselves) falls sharply.</p>
+  </section>
+
+  <!-- ============ 3. SERIES VS PARALLEL BULBS ============ -->
+  <section class="concept" id="bulbs">
+    <h2><span class="idx">03</span> Series vs. parallel bulbs</h2>
+    <p>Two bulbs of different wattage don't glow the same way in series as they do in
+    parallel - and the reason is purely about which quantity (current or voltage) stays
+    fixed across them.</p>
+
+    <ul>
+      <li><b>In series</b>, current is the same through both, so P = I²R - the bulb with
+      <em>more</em> resistance dissipates <em>more</em> power and glows brighter.</li>
+      <li><b>In parallel</b>, voltage is the same across both, so P = V²/R - the bulb with
+      <em>less</em> resistance dissipates <em>more</em> power and glows brighter.</li>
+    </ul>
+
+    <div class="visual">
+      <div class="visual-label">Interactive - watch two bulbs glow</div>
+      <canvas id="bulbCanvas"></canvas>
+      <div class="controls">
+        <button class="btn ghost" id="bulbSeriesBtn">Series</button>
+        <button class="btn ghost" id="bulbParallelBtn">Parallel</button>
+      </div>
+      <div class="controls">
+        <label>Bulb A resistance <input type="range" id="bulbR1" min="2" max="30" value="6" step="1"></label>
+        <span class="readout" id="bulbR1Val">6Ω</span>
+        <label>Bulb B resistance <input type="range" id="bulbR2" min="2" max="30" value="20" step="1"></label>
+        <span class="readout" id="bulbR2Val">20Ω</span>
+      </div>
+      <div class="credit">Original animation, Project Physics. Supply fixed at 12 V.</div>
+    </div>
+
+    <div class="note-box">
+      This is also why one broken bulb kills a whole string of cheap fairy lights (wired in
+      series - break one, break the loop) but never affects the rest of a parallel-wired
+      household circuit.
+    </div>
+  </section>
+
+  <!-- ============ 4. ENERGY / KWH ============ -->
+  <section class="concept" id="energy">
+    <h2><span class="idx">04</span> Energy, the kWh &amp; power rating</h2>
+    <p><b>Electrical energy</b> is just power sustained over time - the total work done
+    by the source.</p>
+    <div class="formula-box">
+      W = P t = V I t
+      <span class="unit-note">SI unit: joule. In practice, electricity bills use the kilowatt-hour instead.</span>
+    </div>
+
+    <div class="formula-box">
+      1 kWh (1 "unit") = 1000 W × 3600 s = 3.6 × 10⁶ J
+    </div>
+
+    <p>The <b>power rating</b> printed on an appliance ("100 W", "1.5 kW") tells you the
+    electrical energy it consumes per second when connected across its rated (marked)
+    voltage - that number is what an electricity meter actually keeps a running total of.</p>
+
+    <details class="example">
+      <summary>Worked example - cost of running an appliance</summary>
+      <div class="body">
+        <p>A 1500 W heater runs for 4 hours a day. Energy used per day =
+        1500 W × 4 h = 6000 Wh = <b>6 kWh</b> - i.e. 6 "units" on your electricity bill
+        for that one day.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- ============ CHECK ============ -->
+  <section class="concept" id="check">
+    <h2><span class="idx">✓</span> Check yourself</h2>
+
+    <div class="check" data-answer="2">
+      <div class="q">1. Two bulbs are connected in series. Which one glows brighter?</div>
+      <div class="opts">
+        <button class="opt" data-explain="In series, current is the same in both - resistance is what decides brightness.">The one with lower resistance</button>
+        <button class="opt" data-explain="Correct - same current in series, so P = I²R means higher R gives higher power (and light).">The one with higher resistance</button>
+        <button class="opt" data-explain="They generally have different resistances, so they don't glow equally in series.">Both glow equally, always</button>
+        <button class="opt" data-explain="Resistance, not voltage rating alone, decides brightness in a series circuit.">It depends only on their voltage rating</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+
+    <div class="check" data-answer="3">
+      <div class="q">2. A 2 Ω resistor carries a current of 3 A. Power dissipated is:</div>
+      <div class="opts">
+        <button class="opt" data-explain="That's I×R, not power.">6 W</button>
+        <button class="opt" data-explain="Check the formula - power is I²R, not IR².">2 W</button>
+        <button class="opt" data-explain="Correct - P = I²R = 3² × 2 = 18 W.">18 W</button>
+        <button class="opt" data-explain="That would be I³R, which isn't a valid power formula.">27 W</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+
+    <div class="check" data-answer="1">
+      <div class="q">3. A "1 kWh unit" of electricity is a unit of:</div>
+      <div class="opts">
+        <button class="opt" data-explain="Correct - kWh measures energy (power × time), the quantity your meter actually totals up.">Energy</button>
+        <button class="opt" data-explain="Power alone would be kW, without the hours.">Power</button>
+        <button class="opt" data-explain="Current isn't measured in kWh.">Current</button>
+        <button class="opt" data-explain="Resistance is measured in ohms, unrelated to kWh.">Resistance</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+  </section>
+
+  <div class="chapnav">
+    <a class="prev" href="kirchhoff-wheatstone.html"><small>Previous</small>← Kirchhoff's Rules &amp; Wheatstone Bridge</a>
+    <a class="next" href="../../units/current-electricity.html"><small>Finished!</small>Back to unit overview →</a>
+  </div>
+
+</div>
+
+<footer>
+   © 2026 Project Physics. Created by <a href="https://Subhadeeppaulv.github.io">Subhadeep Paul</a>
+</footer>
+
+<script src="../../../js/site.js"></script>
+<script>
+/* ---------- Visual 1: Joule heating ---------- */
+(function(){
+  var canvas = document.getElementById("heatCanvas");
+  var ctx = PLsetupCanvas(canvas, 200);
+  var iS = document.getElementById("heatI"), rS = document.getElementById("heatR");
+  var iVal = document.getElementById("heatIVal"), rVal = document.getElementById("heatRVal");
+  var pOut = document.getElementById("heatPOut");
+  var flicker = 0;
+
+  function heatColor(p, maxP){
+    var frac = PLclamp(p/maxP, 0, 1);
+    // interpolate purple(cool) -> orange -> red(hot)
+    var stops = [
+      {t:0.0, c:[124,58,237]},
+      {t:0.45, c:[230,126,34]},
+      {t:1.0, c:[200,30,20]}
+    ];
+    for(var i=0;i<stops.length-1;i++){
+      if(frac>=stops[i].t && frac<=stops[i+1].t){
+        var localT = (frac-stops[i].t)/(stops[i+1].t-stops[i].t);
+        var c0=stops[i].c, c1=stops[i+1].c;
+        var r = Math.round(c0[0]+(c1[0]-c0[0])*localT);
+        var g = Math.round(c0[1]+(c1[1]-c0[1])*localT);
+        var b = Math.round(c0[2]+(c1[2]-c0[2])*localT);
+        return "rgb("+r+","+g+","+b+")";
+      }
+    }
+    return "rgb(200,30,20)";
+  }
+
+  function draw(){
+    var w = canvas.parentElement.clientWidth, h = 200;
+    ctx.clearRect(0,0,w,h);
+    var I = parseFloat(iS.value), R = parseFloat(rS.value);
+    var P = I*I*R;
+    var maxP = 4*4*20;
+
+    flicker += 0.15;
+    var wobble = Math.sin(flicker)*2*Math.min(1,P/20);
+
+    var bw = 160, bh = 60, x0=(w-bw)/2, y0=(h-bh)/2;
+    var color = heatColor(P, maxP);
+
+    // glow
+    var glowR = 20 + Math.min(1,P/maxP)*60;
+    var grad = ctx.createRadialGradient(w/2,h/2,10,w/2,h/2,glowR);
+    grad.addColorStop(0, color.replace("rgb","rgba").replace(")",",0.35)"));
+    grad.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0,0,w,h);
+
+    // resistor body
+    ctx.fillStyle = color;
+    ctx.strokeStyle = "#D6D6D6";
+    ctx.lineWidth = 2;
+    roundRect(ctx, x0, y0+wobble, bw, bh, 10);
+    ctx.fill(); ctx.stroke();
+
+    // leads
+    ctx.beginPath(); ctx.moveTo(0,h/2); ctx.lineTo(x0,h/2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x0+bw,h/2); ctx.lineTo(w,h/2); ctx.stroke();
+
+    ctx.fillStyle = "#fff";
+    ctx.font = "bold 12px Segoe UI";
+    ctx.textAlign = "center";
+    ctx.fillText("R = "+R+" Ω", w/2, h/2+wobble+4);
+
+    iVal.textContent = I.toFixed(1)+" A";
+    rVal.textContent = R.toFixed(0)+" Ω";
+    pOut.textContent = P.toFixed(2)+" W";
+
+    requestAnimationFrame(draw);
+  }
+  function roundRect(ctx,x,y,w,h,r){
+    ctx.beginPath();
+    ctx.moveTo(x+r,y);
+    ctx.arcTo(x+w,y,x+w,y+h,r);
+    ctx.arcTo(x+w,y+h,x,y+h,r);
+    ctx.arcTo(x,y+h,x,y,r);
+    ctx.arcTo(x,y,x+w,y,r);
+    ctx.closePath();
+  }
+  requestAnimationFrame(draw);
+})();
+
+/* ---------- Visual 2: power triangle ---------- */
+(function(){
+  var vS = document.getElementById("triV"), rS = document.getElementById("triR");
+  var vVal = document.getElementById("triVVal"), rVal = document.getElementById("triRVal");
+  var iOut = document.getElementById("triIOut"), pOut = document.getElementById("triPOut");
+
+  function update(){
+    var V = parseFloat(vS.value), R = parseFloat(rS.value);
+    var I = V/R, P = V*I;
+    vVal.textContent = V.toFixed(1)+" V";
+    rVal.textContent = R.toFixed(1)+" Ω";
+    iOut.textContent = I.toFixed(2)+" A";
+    pOut.textContent = P.toFixed(2)+" W";
+  }
+  vS.addEventListener("input", update);
+  rS.addEventListener("input", update);
+  update();
+})();
+
+/* ---------- Visual 3: series vs parallel bulbs ---------- */
+(function(){
+  var canvas = document.getElementById("bulbCanvas");
+  var ctx = PLsetupCanvas(canvas, 220);
+  var mode = "series";
+  document.getElementById("bulbSeriesBtn").addEventListener("click", function(){ mode="series"; });
+  document.getElementById("bulbParallelBtn").addEventListener("click", function(){ mode="parallel"; });
+  var r1S=document.getElementById("bulbR1"), r2S=document.getElementById("bulbR2");
+  var r1Val=document.getElementById("bulbR1Val"), r2Val=document.getElementById("bulbR2Val");
+  var SUPPLY=12;
+
+  function bulbColor(p, maxP){
+    var frac = PLclamp(p/maxP,0,1);
+    var r = Math.round(200+55*frac), g = Math.round(200*frac+40), b = Math.round(40+20*(1-frac));
+    return "rgb("+r+","+g+","+b+")";
+  }
+
+  function drawBulb(ctx,x,y,power,maxP,label){
+    var glowR = 14 + PLclamp(power/maxP,0,1)*40;
+    var grad = ctx.createRadialGradient(x,y,4,x,y,glowR);
+    var c = bulbColor(power,maxP);
+    grad.addColorStop(0, c.replace("rgb","rgba").replace(")",",0.55)"));
+    grad.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = grad;
+    ctx.beginPath(); ctx.arc(x,y,glowR,0,Math.PI*2); ctx.fill();
+
+    ctx.beginPath(); ctx.arc(x,y,16,0,Math.PI*2);
+    ctx.fillStyle = c;
+    ctx.strokeStyle = "#333"; ctx.lineWidth=2;
+    ctx.fill(); ctx.stroke();
+
+    ctx.fillStyle="#D6D6D6"; ctx.font="11px Segoe UI"; ctx.textAlign="center";
+    ctx.fillText(label, x, y+34);
+    ctx.fillText(power.toFixed(2)+" W", x, y+48);
+  }
+
+  function draw(){
+    var w = canvas.parentElement.clientWidth, h = 220;
+    ctx.clearRect(0,0,w,h);
+
+    var R1 = parseFloat(r1S.value), R2 = parseFloat(r2S.value);
+    r1Val.textContent = R1+"Ω"; r2Val.textContent = R2+"Ω";
+
+    var pA, pB, maxP;
+    if(mode === "series"){
+      var I = SUPPLY/(R1+R2);
+      pA = I*I*R1; pB = I*I*R2;
+      maxP = (SUPPLY*SUPPLY)/4; // rough scale
+    } else {
+      pA = (SUPPLY*SUPPLY)/R1; pB = (SUPPLY*SUPPLY)/R2;
+      maxP = (SUPPLY*SUPPLY)/2;
+    }
+
+    drawBulb(ctx, w*0.35, h*0.45, pA, maxP, "Bulb A (R="+R1+"Ω)");
+    drawBulb(ctx, w*0.65, h*0.45, pB, maxP, "Bulb B (R="+R2+"Ω)");
+
+    ctx.fillStyle="#5B21B6"; ctx.font="bold 12px Segoe UI"; ctx.textAlign="center";
+    ctx.fillText(mode === "series" ? "Wired in SERIES - same current through both" : "Wired in PARALLEL - same voltage across both", w/2, h-16);
+
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+
+</body>
+</html>

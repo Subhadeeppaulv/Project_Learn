@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kirchhoff's Rules &amp; Wheatstone Bridge - Project Physics</title>
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../../index.html"><span class="brand-mark">P</span> Project Physics</a>
+    <div class="crumbs">
+      <a href="../../../index.html">Home</a><span class="sep">/</span>
+      <a href="../../units/current-electricity.html">Current Electricity</a><span class="sep">/</span>
+      Chapter 4
+    </div>
+  </div>
+</div>
+
+<div class="wrap-narrow">
+
+  <div class="chapter-header">
+    <span class="pill">Chapter 4 of 5</span>
+    <h1>Kirchhoff's Rules &amp; the Wheatstone Bridge</h1>
+    <p class="lede">Series and parallel formulas run out of steam the moment a circuit
+    gets tangled. Two simple bookkeeping rules - conservation of charge and conservation
+    of energy - solve any circuit, no matter how messy.</p>
+  </div>
+
+  <div class="toc">
+    <h2>In this chapter</h2>
+    <ol>
+      <li><a href="#junction">The junction rule</a></li>
+      <li><a href="#loop">The loop rule</a></li>
+      <li><a href="#bridge">The Wheatstone bridge</a></li>
+      <li><a href="#check">Check yourself</a></li>
+    </ol>
+  </div>
+
+  <!-- ============ 1. JUNCTION RULE ============ -->
+  <section class="concept" id="junction">
+    <h2><span class="idx">01</span> The junction rule (Kirchhoff's first law)</h2>
+
+    <div class="definition">
+      <b>Junction rule:</b> at any junction, the total current flowing in equals the total
+      current flowing out.
+    </div>
+
+    <div class="formula-box">
+      Σ I<sub>in</sub> = Σ I<sub>out</sub>
+      <span class="unit-note">Equivalently: the algebraic sum of all currents at a junction is zero.</span>
+    </div>
+
+    <p>This is nothing more exotic than <b>conservation of charge</b>: charge can't pile
+    up or vanish at a junction, so whatever current flows in has to flow back out.</p>
+
+    <div class="visual">
+      <div class="visual-label">Interactive - a current junction</div>
+      <canvas id="junctionCanvas"></canvas>
+      <div class="controls">
+        <label>I₁ (in) <input type="range" id="i1Slider" min="0.5" max="6" value="2" step="0.5"></label>
+        <span class="readout" id="i1Val">2 A</span>
+        <label>I₂ (in) <input type="range" id="i2Slider" min="0.5" max="6" value="3" step="0.5"></label>
+        <span class="readout" id="i2Val">3 A</span>
+      </div>
+      <div class="controls">
+        <span>I₃ (out) must be:</span><span class="readout" id="i3Out">-</span>
+      </div>
+      <div class="credit">Original animation, Project Physics.</div>
+    </div>
+  </section>
+
+  <!-- ============ 2. LOOP RULE ============ -->
+  <section class="concept" id="loop">
+    <h2><span class="idx">02</span> The loop rule (Kirchhoff's second law)</h2>
+
+    <div class="definition">
+      <b>Loop rule:</b> going all the way around any closed loop in a circuit, the
+      algebraic sum of changes in potential is zero.
+    </div>
+
+    <div class="formula-box">
+      Σ ε = Σ I R &nbsp;&nbsp;&nbsp;&nbsp; (around any closed loop)
+    </div>
+
+    <p>This one is <b>conservation of energy</b> in disguise: potential is just energy per
+    unit charge, so if you walk all the way around a loop and end up back where you
+    started, your net change in potential energy has to be zero.</p>
+
+    <ul>
+      <li>Walking through a cell from − to + counts as a <b>gain</b> in potential (+ε).</li>
+      <li>Walking through a resistor <em>along</em> the assumed current direction counts as
+      a <b>drop</b> in potential (−IR).</li>
+    </ul>
+
+    <p>In practice: label an unknown current and a direction in every branch, write one
+    junction-rule equation per independent junction and one loop-rule equation per
+    independent loop, then solve the simultaneous equations. If a current comes out
+    negative, it simply flows the opposite way to the arrow you guessed - no harm done.</p>
+  </section>
+
+  <!-- ============ 3. WHEATSTONE BRIDGE ============ -->
+  <section class="concept" id="bridge">
+    <h2><span class="idx">03</span> The Wheatstone bridge</h2>
+    <p>The Wheatstone bridge is a clever arrangement of four resistors used to measure an
+    unknown resistance precisely, by comparison rather than direct measurement. A
+    galvanometer bridges the middle of the network; resistances are adjusted until it
+    reads exactly zero - the bridge is then said to be <b>balanced</b>.</p>
+
+    <div class="definition">
+      <b>Balance condition:</b> when no current flows through the galvanometer,
+      P/Q = R/S - knowing any three resistances lets you calculate the fourth.
+    </div>
+
+    <div class="formula-box">P / Q = R / S</div>
+
+    <div class="visual">
+      <div class="visual-label">Interactive - balance the bridge</div>
+      <canvas id="bridgeCanvas"></canvas>
+      <div class="controls">
+        <label>P <input type="range" id="pSlider" min="1" max="20" value="10" step="1"></label>
+        <span class="readout" id="pVal">10Ω</span>
+        <label>Q <input type="range" id="qSlider" min="1" max="20" value="10" step="1"></label>
+        <span class="readout" id="qVal">10Ω</span>
+      </div>
+      <div class="controls">
+        <label>R <input type="range" id="rSliderWB" min="1" max="20" value="6" step="1"></label>
+        <span class="readout" id="rValWB">6Ω</span>
+        <label>S (unknown) <input type="range" id="sSlider" min="1" max="20" value="10" step="1"></label>
+        <span class="readout" id="sVal">10Ω</span>
+      </div>
+      <div class="controls">
+        <span id="balanceMsg" style="font-weight:700;color:var(--purple-dark)">-</span>
+      </div>
+      <div class="credit">Original animation, Project Physics. Galvanometer deflection shown is a simplified, illustrative indicator of imbalance - not an exact circuit solution.</div>
+    </div>
+
+    <p>Once P and Q (the "ratio arm") and R (the known, variable resistance) are set so
+    the galvanometer shows zero deflection, the unknown S is simply:</p>
+    <div class="formula-box">S = R · (Q / P)</div>
+
+    <div class="note-box">
+      A practical version of this circuit, using a metre-long resistance wire instead of
+      fixed P and Q, is called the <b>metre bridge</b> - the same balance condition applies.
+    </div>
+  </section>
+
+  <!-- ============ CHECK ============ -->
+  <section class="concept" id="check">
+    <h2><span class="idx">✓</span> Check yourself</h2>
+
+    <div class="check" data-answer="2">
+      <div class="q">1. At a junction, 4 A and 3 A flow in along two wires. A single wire carries current out. How much?</div>
+      <div class="opts">
+        <button class="opt" data-explain="That's the difference, not the sum - charge can't be created or destroyed at a junction.">1 A</button>
+        <button class="opt" data-explain="Correct - Σ I_in = Σ I_out, so 4 + 3 = 7 A must flow out.">7 A</button>
+        <button class="opt" data-explain="That would violate conservation of charge.">3.5 A</button>
+        <button class="opt" data-explain="Some current must flow out - it can't simply vanish.">0 A</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+
+    <div class="check" data-answer="3">
+      <div class="q">2. The Kirchhoff loop rule is ultimately a statement of:</div>
+      <div class="opts">
+        <button class="opt" data-explain="That's the junction rule, not the loop rule.">Conservation of charge</button>
+        <button class="opt" data-explain="Ohm's law is used inside the loop equation, but it isn't the principle behind the rule itself.">Ohm's law</button>
+        <button class="opt" data-explain="Correct - potential is energy per charge, so going around a closed loop the net energy change must be zero.">Conservation of energy</button>
+        <button class="opt" data-explain="The loop rule holds regardless of a circuit's overall resistance.">Conservation of resistance</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+
+    <div class="check" data-answer="1">
+      <div class="q">3. In a Wheatstone bridge, "balanced" means:</div>
+      <div class="opts">
+        <button class="opt" data-explain="Correct - zero galvanometer current is exactly the balance condition, giving P/Q = R/S.">No current flows through the galvanometer</button>
+        <button class="opt" data-explain="All four resistors being equal is only one special case of balance, not the general definition.">All four resistors are equal</button>
+        <button class="opt" data-explain="The battery still drives current through the outer arms even when balanced.">No current flows anywhere in the circuit</button>
+        <button class="opt" data-explain="The unknown resistance is calculated once balance is found - balance doesn't require it to already be zero.">The unknown resistance is zero</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+  </section>
+
+  <div class="chapnav">
+    <a class="prev" href="cells-and-combinations.html"><small>Previous</small>← Cells, EMF &amp; Combinations</a>
+    <a class="next" href="power-and-heating.html"><small>Next chapter</small>Power, Energy &amp; Heating →</a>
+  </div>
+
+</div>
+
+<footer>
+   © 2026 Project Physics. Created by <a href="https://Subhadeeppaulv.github.io">Subhadeep Paul</a>
+</footer>
+
+<script src="../../../js/site.js"></script>
+<script>
+/* ---------- Visual 1: junction rule ---------- */
+(function(){
+  var canvas = document.getElementById("junctionCanvas");
+  var ctx = PLsetupCanvas(canvas, 220);
+  var i1S = document.getElementById("i1Slider"), i2S = document.getElementById("i2Slider");
+  var i1Val = document.getElementById("i1Val"), i2Val = document.getElementById("i2Val");
+  var i3Out = document.getElementById("i3Out");
+  var t=0;
+
+  function arrowLine(ctx,x0,y0,x1,y1,color,width){
+    ctx.strokeStyle=color; ctx.lineWidth=width;
+    ctx.beginPath(); ctx.moveTo(x0,y0); ctx.lineTo(x1,y1); ctx.stroke();
+    var angle = Math.atan2(y1-y0,x1-x0);
+    ctx.beginPath();
+    ctx.moveTo(x1,y1);
+    ctx.lineTo(x1-10*Math.cos(angle-0.4), y1-10*Math.sin(angle-0.4));
+    ctx.lineTo(x1-10*Math.cos(angle+0.4), y1-10*Math.sin(angle+0.4));
+    ctx.closePath();
+    ctx.fillStyle=color; ctx.fill();
+  }
+
+  function draw(){
+    var w = canvas.parentElement.clientWidth, h = 220;
+    ctx.clearRect(0,0,w,h);
+    var cx = w/2, cy = 120;
+
+    var I1 = parseFloat(i1S.value), I2 = parseFloat(i2S.value), I3 = I1+I2;
+
+    arrowLine(ctx, cx-160, cy-60, cx-10, cy-6, "#7C3AED", 2+I1*0.6);
+    arrowLine(ctx, cx-160, cy+60, cx-10, cy+6, "#5B21B6", 2+I2*0.6);
+    arrowLine(ctx, cx+10, cy, cx+170, cy, "#C0392B", 2+I3*0.6);
+
+    ctx.fillStyle="#D6D6D6"; ctx.font="12px Segoe UI"; ctx.textAlign="left";
+    ctx.fillText("I₁ = "+I1.toFixed(1)+" A", cx-155, cy-70);
+    ctx.fillText("I₂ = "+I2.toFixed(1)+" A", cx-155, cy+80);
+    ctx.fillStyle="#C0392B";
+    ctx.fillText("I₃ = "+I3.toFixed(1)+" A", cx+30, cy-16);
+
+    ctx.beginPath(); ctx.arc(cx,cy,4,0,Math.PI*2); ctx.fillStyle="#D6D6D6"; ctx.fill();
+
+    i1Val.textContent = I1.toFixed(1)+" A";
+    i2Val.textContent = I2.toFixed(1)+" A";
+    i3Out.textContent = I3.toFixed(1)+" A  (= I₁ + I₂)";
+
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+
+/* ---------- Visual 2: Wheatstone bridge ---------- */
+(function(){
+  var canvas = document.getElementById("bridgeCanvas");
+  var ctx = PLsetupCanvas(canvas, 280);
+  var pS=document.getElementById("pSlider"), qS=document.getElementById("qSlider");
+  var rS=document.getElementById("rSliderWB"), sS=document.getElementById("sSlider");
+  var pVal=document.getElementById("pVal"), qVal=document.getElementById("qVal");
+  var rVal=document.getElementById("rValWB"), sVal=document.getElementById("sVal");
+  var msg=document.getElementById("balanceMsg");
+
+  function zigzag(ctx,x0,y0,x1,y1){
+    ctx.strokeStyle="#D6D6D6"; ctx.lineWidth=2;
+    var segs=6; ctx.beginPath(); ctx.moveTo(x0,y0);
+    for(var i=0;i<segs;i++){
+      var frac=(i+0.5)/segs;
+      var mx=x0+(x1-x0)*frac, my=y0+(y1-y0)*frac;
+      var nx=-(y1-y0), ny=(x1-x0);
+      var len=Math.sqrt(nx*nx+ny*ny); nx/=len; ny/=len;
+      var off=(i%2===0?1:-1)*6;
+      ctx.lineTo(mx+nx*off,my+ny*off);
+    }
+    ctx.lineTo(x1,y1);
+    ctx.stroke();
+  }
+
+  function draw(){
+    var w = canvas.parentElement.clientWidth, h = 280;
+    ctx.clearRect(0,0,w,h);
+
+    var P=parseFloat(pS.value), Q=parseFloat(qS.value), R=parseFloat(rS.value), S=parseFloat(sS.value);
+
+    var cx=w/2, top=40, bottom=220, left=cx-150, right=cx+150, mid=125;
+
+    // nodes: A(left), B(top), C(right), D(bottom)
+    var A=[left,mid], B=[cx,top], C=[right,mid], D=[cx,bottom];
+
+    zigzag(ctx,A[0],A[1],B[0],B[1]); // P
+    zigzag(ctx,B[0],B[1],C[0],C[1]); // Q
+    zigzag(ctx,A[0],A[1],D[0],D[1]); // R
+    zigzag(ctx,D[0],D[1],C[0],C[1]); // S
+
+    ctx.fillStyle="#D6D6D6"; ctx.font="12px Segoe UI"; ctx.textAlign="center";
+    ctx.fillText("P="+P, (A[0]+B[0])/2-14, (A[1]+B[1])/2-6);
+    ctx.fillText("Q="+Q, (B[0]+C[0])/2+14, (B[1]+C[1])/2-6);
+    ctx.fillText("R="+R, (A[0]+D[0])/2-14, (A[1]+D[1])/2+16);
+    ctx.fillText("S="+S, (D[0]+C[0])/2+14, (D[1]+C[1])/2+16);
+
+    // galvanometer between B and D
+    var gcx=cx, gcy=(top+bottom)/2;
+    ctx.strokeStyle="#D6D6D6"; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.moveTo(B[0],B[1]); ctx.lineTo(gcx,gcy-24); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(gcx,gcy+24); ctx.lineTo(D[0],D[1]); ctx.stroke();
+    ctx.beginPath(); ctx.arc(gcx,gcy,24,0,Math.PI*2);
+    ctx.fillStyle="#fff"; ctx.fill(); ctx.strokeStyle="#333"; ctx.stroke();
+    ctx.fillStyle="#333"; ctx.font="bold 13px Segoe UI"; ctx.fillText("G", gcx, gcy+5);
+
+    // battery A-C via outer path (bottom loop) - draw simple line for context
+    ctx.strokeStyle="#D6D6D6"; ctx.lineWidth=2;
+    ctx.beginPath();
+    ctx.moveTo(A[0],A[1]); ctx.lineTo(A[0]-40,A[1]);
+    ctx.lineTo(A[0]-40, bottom+40); ctx.lineTo(C[0]+40, bottom+40);
+    ctx.lineTo(C[0]+40, C[1]); ctx.lineTo(C[0],C[1]);
+    ctx.stroke();
+    var bx = (A[0]-40+C[0]+40)/2;
+    ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(bx-10,bottom+40-6); ctx.lineTo(bx+10,bottom+40-6); ctx.stroke();
+    ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(bx-6,bottom+40+6); ctx.lineTo(bx+6,bottom+40+6); ctx.stroke();
+
+    // needle deflection based on imbalance: error = P/Q - R/S
+    var error = (P/Q) - (R/S);
+    var angle = PLclamp(error, -2, 2) * 35; // degrees
+    ctx.save();
+    ctx.translate(gcx,gcy);
+    ctx.rotate(angle*Math.PI/180);
+    ctx.strokeStyle="#C0392B"; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(0,-18); ctx.stroke();
+    ctx.restore();
+
+    var balanced = Math.abs(error) < 0.03;
+    msg.textContent = balanced
+      ? "Balanced - galvanometer reads zero. P/Q = R/S, so S = R·Q/P = " + (R*Q/P).toFixed(2) + " Ω"
+      : "Not balanced - P/Q = " + (P/Q).toFixed(2) + ", R/S = " + (R/S).toFixed(2) + ". Adjust a slider until these match.";
+    msg.style.color = balanced ? "#1a8a4a" : "var(--purple-dark)";
+
+    pVal.textContent=P+"Ω"; qVal.textContent=Q+"Ω"; rVal.textContent=R+"Ω"; sVal.textContent=S+"Ω";
+
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+
+</body>
+</html>

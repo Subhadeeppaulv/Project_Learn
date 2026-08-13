@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electric Current &amp; Ohm's Law - Project Physics</title>
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../../index.html"><span class="brand-mark">P</span> Project Physics</a>
+    <div class="crumbs">
+      <a href="../../../index.html">Home</a><span class="sep">/</span>
+      <a href="../../units/current-electricity.html">Current Electricity</a><span class="sep">/</span>
+      Chapter 1
+    </div>
+  </div>
+</div>
+
+<div class="wrap-narrow">
+
+  <div class="chapter-header">
+    <span class="pill">Chapter 1 of 5</span>
+    <h1>Electric Current &amp; Ohm's Law</h1>
+    <p class="lede">What it actually means for "current to flow", why some materials
+    conduct and others don't, and the simple rule - Ohm's law - that connects voltage,
+    current and resistance.</p>
+  </div>
+
+  <div class="toc">
+    <h2>In this chapter</h2>
+    <ol>
+      <li><a href="#current">What is electric current?</a></li>
+      <li><a href="#conductors">Current in conductors</a></li>
+      <li><a href="#ohm">Ohm's law</a></li>
+      <li><a href="#resistance">Resistance &amp; resistivity</a></li>
+      <li><a href="#density">Current density (vector form)</a></li>
+      <li><a href="#check">Check yourself</a></li>
+    </ol>
+  </div>
+
+  <!-- ============ 1. WHAT IS CURRENT ============ -->
+  <section class="concept" id="current">
+    <h2><span class="idx">01</span> What is electric current?</h2>
+    <p>Every charge that sits still is just... sitting there. The moment charges start
+    <em>moving</em>, together, in a preferred direction, we call that flow an electric
+    current. A bolt of lightning is charge in motion; so is the current in the wire
+    powering the screen you're reading this on.</p>
+
+    <div class="definition">
+      <b>Electric current</b> is the net amount of charge passing through a cross-section
+      per unit time.
+    </div>
+
+    <div class="formula-box">
+      I = q&nbsp;/&nbsp;t &nbsp;&nbsp; or, for a current that changes with time,
+      &nbsp;&nbsp; I(t) = lim<sub>Δt→0</sub> ΔQ/Δt
+      <span class="unit-note">SI unit: ampere (A). 1 A = 1 coulomb of charge crossing a point every second.</span>
+    </div>
+
+    <p>Current is a <b>scalar</b>, even though we draw it with an arrow to show which way
+    it flows - it doesn't add like a vector would at a junction with several wires meeting
+    at an angle; it just adds like plain numbers (more on that in Chapter 4).</p>
+
+    <div class="visual">
+      <div class="visual-label">Interactive - charge flowing through a cross-section</div>
+      <canvas id="flowCanvas"></canvas>
+      <div class="controls">
+        <label>Current I <input type="range" id="flowCurrent" min="1" max="10" value="4" step="1"></label>
+        <span class="readout" id="flowCurrentVal">4 A</span>
+        <span style="color:var(--muted)">Watch how many charges cross the dashed line per second as you raise the current.</span>
+      </div>
+      <div class="credit">Original animation, Project Physics.</div>
+    </div>
+
+    <div class="note-box">
+      <b>Order of magnitude:</b> a typical torch draws under an ampere; a lightning bolt
+      can carry tens of thousands of amperes; the current in your nerves is measured in
+      <em>micro</em>amperes (millionths of an ampere).
+    </div>
+  </section>
+
+  <!-- ============ 2. CONDUCTORS ============ -->
+  <section class="concept" id="conductors">
+    <h2><span class="idx">02</span> Current in conductors</h2>
+    <p>Whether charge can flow at all depends on the material. In an atom, the
+    negatively-charged electrons are normally bound to the positively-charged nucleus -
+    they can't just wander off. In most solids, the atoms themselves are locked in place,
+    so any current has to be carried by <b>electrons</b> that are free to roam through the
+    bulk material.</p>
+
+    <ul>
+      <li><b>Conductors</b> (metals): some electrons are only loosely held and move
+      freely through the material - apply an electric field and they drift, creating a
+      current.</li>
+      <li><b>Insulators</b>: electrons stay bound to their atoms even with a field
+      applied - essentially no current flows.</li>
+      <li><b>Electrolytic solutions</b>: both positive and negative ions can move, so both
+      carry current.</li>
+      <li><b>Semiconductors</b> (like Si, Ge): conduction happens through both electrons
+      and "holes" (empty spaces left behind by missing electrons) - covered in a later unit.</li>
+    </ul>
+
+    <p>With no field applied, free electrons in a metal still move - but only due to
+    random thermal motion, colliding constantly with the fixed ions. Because those
+    collisions send electrons off in completely random directions, the <em>average</em>
+    velocity of all the electrons is zero, and there's no net current. Switch on a field,
+    and every electron gets a small extra nudge in the same direction between collisions -
+    that nudge is what we study in the next chapter as <a href="drift-velocity.html">drift velocity</a>.</p>
+  </section>
+
+  <!-- ============ 3. OHM'S LAW ============ -->
+  <section class="concept" id="ohm">
+    <h2><span class="idx">03</span> Ohm's law</h2>
+    <p>In 1828, G. S. Ohm found a strikingly simple relationship between the current
+    through a conductor and the potential difference (voltage) across it.</p>
+
+    <div class="definition">
+      <b>Ohm's law:</b> at constant temperature, the potential difference <b>V</b> across
+      a conductor is directly proportional to the current <b>I</b> flowing through it.
+    </div>
+
+    <div class="formula-box">
+      V ∝ I &nbsp;&nbsp;⟹&nbsp;&nbsp; V = I R
+      <span class="unit-note">R is the resistance of the conductor. SI unit of resistance: ohm (Ω) = volt / ampere.</span>
+    </div>
+
+    <p>Materials that obey this - where a graph of <b>V vs I</b> is a straight line through
+    the origin, i.e. R stays constant regardless of V - are called <b>ohmic</b>.
+    Not everything behaves this way: diodes, for instance, let current flow easily in one
+    direction but barely at all in the other, so their V–I graph is a curve, not a line.</p>
+
+    <div class="visual">
+      <div class="visual-label">Interactive - the V–I graph</div>
+      <canvas id="ohmCanvas"></canvas>
+      <div class="controls">
+        <label>Resistance R <input type="range" id="resistanceSlider" min="1" max="10" value="3" step="0.5"></label>
+        <span class="readout" id="resistanceVal">3 Ω</span>
+        <label><input type="checkbox" id="showNonOhmic"> compare with a non-ohmic device</label>
+      </div>
+      <div class="credit">Original animation, Project Physics.</div>
+    </div>
+
+    <p>Notice that as you drag R higher, the line gets <em>steeper</em> - a bigger
+    resistance means you need more voltage to push the same current through. R is the
+    slope of the V–I line.</p>
+  </section>
+
+  <!-- ============ 4. RESISTANCE & RESISTIVITY ============ -->
+  <section class="concept" id="resistance">
+    <h2><span class="idx">04</span> Resistance &amp; resistivity</h2>
+    <p>Resistance isn't just a property of the material - it also depends on the
+    conductor's shape. Stretch a wire out longer and it resists more; make it fatter and
+    it resists less. NCERT derives this by imagining slabs placed end to end or side by
+    side (doubling length doubles R; doubling area halves R), which gives:</p>
+
+    <div class="formula-box">
+      R = ρ&nbsp;l&nbsp;/&nbsp;A
+      <span class="unit-note">l = length, A = cross-sectional area, ρ (rho) = resistivity - a property of the material only, not its shape.</span>
+    </div>
+
+    <div class="definition">
+      <b>Resistivity</b> is the resistance a material would offer per unit length and
+      per unit cross-sectional area. It depends on the material (and its temperature),
+      never on the specimen's dimensions.
+    </div>
+
+    <div class="visual">
+      <div class="visual-label">Interactive - how shape changes resistance</div>
+      <canvas id="dimCanvas"></canvas>
+      <div class="controls">
+        <label>Length l <input type="range" id="lenSlider" min="0.1" max="2" value="0.5" step="0.1"></label>
+        <span class="readout" id="lenVal">0.5 m</span>
+        <label>Area A <input type="range" id="areaSlider" min="0.2" max="5" value="1" step="0.1"></label>
+        <span class="readout" id="areaVal">1 mm²</span>
+        <label>Material
+          <select id="materialSelect">
+            <option value="1.68e-8">Copper</option>
+            <option value="2.82e-8">Aluminium</option>
+            <option value="1.0e-7">Iron</option>
+            <option value="1.10e-6">Nichrome</option>
+          </select>
+        </label>
+      </div>
+      <div class="controls">
+        <span>Resulting resistance:</span>
+        <span class="readout" id="dimResult">-</span>
+      </div>
+      <div class="credit">Original animation, Project Physics. Resistivity values are standard reference figures for each material at room temperature.</div>
+    </div>
+
+    <table class="data">
+      <tr><th>Class of material</th><th>Typical resistivity (Ω·m)</th></tr>
+      <tr><td>Metals (conductors)</td><td>10<sup>-8</sup> to 10<sup>-6</sup></td></tr>
+      <tr><td>Semiconductors</td><td>10<sup>-6</sup> to 10<sup>-4</sup> (roughly)</td></tr>
+      <tr><td>Insulators</td><td>10<sup>18</sup> times greater than metals, or more</td></tr>
+    </table>
+  </section>
+
+  <!-- ============ 5. CURRENT DENSITY ============ -->
+  <section class="concept" id="density">
+    <h2><span class="idx">05</span> Current density &amp; the vector form of Ohm's law</h2>
+    <p>Resistance depends on shape, but sometimes it's more useful to talk about a
+    property at a single point inside the conductor rather than the whole object.
+    <b>Current density j</b> is the current flowing per unit cross-sectional area, and it
+    lets us re-write Ohm's law in a form that doesn't care about the conductor's overall
+    dimensions at all.</p>
+
+    <div class="formula-box">
+      j = I / A &nbsp;&nbsp;&nbsp;&nbsp; E = j ρ &nbsp;&nbsp;&nbsp;&nbsp; j = σ E
+      <span class="unit-note">σ = 1/ρ is called conductivity. In vector form: <b>j</b> = σ<b>E</b> - current density points the same way as the electric field.</span>
+    </div>
+
+    <p>This version of Ohm's law is the one that generalises best: a material "obeys
+    Ohm's law" in the deepest sense when its resistivity doesn't depend on the strength or
+    direction of the applied field - not just when its overall V–I graph happens to be a
+    straight line.</p>
+  </section>
+
+  <!-- ============ CHECK ============ -->
+  <section class="concept" id="check">
+    <h2><span class="idx">✓</span> Check yourself</h2>
+
+    <div class="check" data-answer="3">
+      <div class="q">1. Doubling the length of a wire (keeping area the same) does what to its resistance?</div>
+      <div class="opts">
+        <button class="opt" data-explain="Resistance is proportional to length, not inverse to it.">Halves it</button>
+        <button class="opt" data-explain="Length changing doesn't leave R unchanged - R ∝ l.">Leaves it unchanged</button>
+        <button class="opt" data-explain="Correct - R ∝ l, so doubling the length doubles the resistance.">Doubles it</button>
+        <button class="opt" data-explain="That would be the effect of halving the area, not doubling the length.">Quadruples it</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+
+    <div class="check" data-answer="2">
+      <div class="q">2. A material is described as "ohmic". What does that tell you about its V–I graph?</div>
+      <div class="opts">
+        <button class="opt" data-explain="A curve through the origin would still mean R changes with V - that's non-ohmic.">It's a curve passing through the origin</button>
+        <button class="opt" data-explain="Correct - a straight line through the origin means R = V/I stays constant.">It's a straight line through the origin</button>
+        <button class="opt" data-explain="A diode has this kind of graph - that's the classic non-ohmic case.">Current flows in one direction only</button>
+        <button class="opt" data-explain="Resistance isn't required to be zero for a material to obey Ohm's law.">Resistance is zero</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+
+    <div class="check" data-answer="1">
+      <div class="q">3. Resistivity ρ mainly depends on:</div>
+      <div class="opts">
+        <button class="opt" data-explain="Correct - resistivity is a property of the material (and its temperature), independent of shape.">The material, not its shape</button>
+        <button class="opt" data-explain="Length affects total resistance R, but not the material property ρ.">The length of the wire</button>
+        <button class="opt" data-explain="Cross-sectional area affects R, but ρ stays the same for a given material.">The cross-sectional area</button>
+        <button class="opt" data-explain="Current does not change a material's resistivity.">The current flowing through it</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+  </section>
+
+  <div class="chapnav">
+    <a class="prev" href="../../units/current-electricity.html"><small>Back to</small>Unit overview</a>
+    <a class="next" href="drift-velocity.html"><small>Next chapter</small>Drift Velocity &amp; Resistivity →</a>
+  </div>
+
+</div>
+
+<footer>
+   © 2026 Project Physics. Created by <a href="https://Subhadeeppaulv.github.io">Subhadeep Paul</a>
+</footer>
+
+<script src="../../../js/site.js"></script>
+<script>
+/* ---------- Visual 1: charge flow through a cross-section ---------- */
+(function(){
+  var canvas = document.getElementById("flowCanvas");
+  var ctx = PLsetupCanvas(canvas, 150);
+  var slider = document.getElementById("flowCurrent");
+  var val = document.getElementById("flowCurrentVal");
+  var particles = [];
+  var W = function(){ return canvas.parentElement.clientWidth; };
+
+  function seed(){
+    particles = [];
+    for(var i=0;i<26;i++){
+      particles.push({ x: Math.random()*W(), y: 55 + Math.random()*40 });
+    }
+  }
+  seed();
+
+  var crossCount = 0, lastTick = performance.now(), crossings = [];
+
+  function draw(){
+    var w = W(), h = 150, midX = w/2;
+    ctx.clearRect(0,0,w,h);
+
+    // wire tube
+    ctx.strokeStyle = "#5B21B6";
+    ctx.lineWidth = 2;
+    ctx.fillStyle = "#0D0D0D";
+    roundRect(ctx, 10, 50, w-20, 50, 25);
+    ctx.fill(); ctx.stroke();
+
+    // cross-section marker
+    ctx.setLineDash([5,5]);
+    ctx.strokeStyle = "#7C3AED";
+    ctx.beginPath();
+    ctx.moveTo(midX, 40); ctx.lineTo(midX, 112);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = "#7C3AED";
+    ctx.font = "bold 11px Segoe UI";
+    ctx.textAlign = "center";
+    ctx.fillText("cross-section", midX, 30);
+
+    var I = parseFloat(slider.value);
+    var speed = I * 0.7;
+
+    particles.forEach(function(p){
+      var prevX = p.x;
+      p.x += speed;
+      if(prevX < midX && p.x >= midX){ crossCount++; }
+      if(p.x > w-15){ p.x = 15; p.y = 55 + Math.random()*40; }
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 4.5, 0, Math.PI*2);
+      ctx.fillStyle = "#5B21B6";
+      ctx.fill();
+      // little "-" to suggest electrons
+      ctx.fillStyle = "#fff";
+      ctx.font = "bold 7px Segoe UI";
+      ctx.fillText("–", p.x, p.y+2.5);
+    });
+
+    // conventional current arrow (opposite to electron motion is misleading here;
+    // we simply show charge flow direction as drawn, labelled clearly)
+    ctx.fillStyle = "#D6D6D6";
+    ctx.font = "11px Segoe UI";
+    ctx.textAlign = "left";
+    ctx.fillText("charge carriers move →", 14, 118);
+
+    var now = performance.now();
+    if(now - lastTick > 1000){
+      crossings.push(crossCount);
+      if(crossings.length > 3) crossings.shift();
+      crossCount = 0;
+      lastTick = now;
+    }
+
+    requestAnimationFrame(draw);
+  }
+
+  function roundRect(ctx,x,y,w,h,r){
+    ctx.beginPath();
+    ctx.moveTo(x+r,y);
+    ctx.arcTo(x+w,y,x+w,y+h,r);
+    ctx.arcTo(x+w,y+h,x,y+h,r);
+    ctx.arcTo(x,y+h,x,y,r);
+    ctx.arcTo(x,y,x+w,y,r);
+    ctx.closePath();
+  }
+
+  slider.addEventListener("input", function(){
+    val.textContent = slider.value + " A";
+  });
+
+  requestAnimationFrame(draw);
+})();
+
+/* ---------- Visual 2: Ohm's law V-I graph ---------- */
+(function(){
+  var canvas = document.getElementById("ohmCanvas");
+  var ctx = PLsetupCanvas(canvas, 260);
+  var rSlider = document.getElementById("resistanceSlider");
+  var rVal = document.getElementById("resistanceVal");
+  var nonOhmic = document.getElementById("showNonOhmic");
+
+  function draw(){
+    var w = canvas.parentElement.clientWidth, h = 260;
+    var padL = 46, padB = 34, padT = 16, padR = 16;
+    var plotW = w - padL - padR, plotH = h - padT - padB;
+    ctx.clearRect(0,0,w,h);
+
+    var maxI = 10, maxV = 30;
+
+    function px(i){ return padL + (i/maxI)*plotW; }
+    function py(v){ return padT + plotH - (v/maxV)*plotH; }
+
+    // axes
+    ctx.strokeStyle = "#999";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(padL, padT); ctx.lineTo(padL, padT+plotH); ctx.lineTo(padL+plotW, padT+plotH);
+    ctx.stroke();
+
+    ctx.fillStyle = "#AAAAAA";
+    ctx.font = "11px Segoe UI";
+    ctx.textAlign = "center";
+    ctx.fillText("Current, I (A)", padL + plotW/2, h-6);
+    ctx.save();
+    ctx.translate(12, padT + plotH/2);
+    ctx.rotate(-Math.PI/2);
+    ctx.fillText("Voltage, V (volts)", 0, 0);
+    ctx.restore();
+
+    var R = parseFloat(rSlider.value);
+
+    // ohmic line V = IR
+    ctx.strokeStyle = "#7C3AED";
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    for(var i=0;i<=maxI;i+=0.2){
+      var v = i*R;
+      if(v>maxV) break;
+      var x = px(i), y = py(v);
+      if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+    }
+    ctx.stroke();
+
+    ctx.fillStyle = "#7C3AED";
+    ctx.textAlign = "left";
+    ctx.font = "bold 11px Segoe UI";
+    ctx.fillText("ohmic: V = IR", padL+8, py(maxV)+14 < padT+20 ? padT+20 : py(maxV)+14);
+
+    if(nonOhmic.checked){
+      ctx.strokeStyle = "#C0392B";
+      ctx.setLineDash([6,4]);
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for(var i2=0;i2<=maxI;i2+=0.2){
+        var v2 = 1 + 0.28*Math.pow(i2,1.8);
+        if(v2>maxV) break;
+        var x2 = px(i2), y2 = py(v2);
+        if(i2===0) ctx.moveTo(x2,y2); else ctx.lineTo(x2,y2);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = "#C0392B";
+      ctx.fillText("non-ohmic (e.g. diode)", padL+8, py(maxV)+30);
+    }
+
+    requestAnimationFrame(draw);
+  }
+
+  rSlider.addEventListener("input", function(){ rVal.textContent = rSlider.value + " Ω"; });
+  requestAnimationFrame(draw);
+})();
+
+/* ---------- Visual 3: resistance vs. length / area / material ---------- */
+(function(){
+  var canvas = document.getElementById("dimCanvas");
+  var ctx = PLsetupCanvas(canvas, 220);
+  var lenSlider = document.getElementById("lenSlider");
+  var areaSlider = document.getElementById("areaSlider");
+  var material = document.getElementById("materialSelect");
+  var lenVal = document.getElementById("lenVal");
+  var areaVal = document.getElementById("areaVal");
+  var result = document.getElementById("dimResult");
+
+  function compute(){
+    var l = parseFloat(lenSlider.value);          // metres
+    var A = parseFloat(areaSlider.value) * 1e-6;   // mm^2 -> m^2
+    var rho = parseFloat(material.value);          // ohm-metre
+    var R = rho * l / A;
+    return R;
+  }
+
+  function fmtR(R){
+    if(R >= 1) return R.toFixed(3) + " Ω";
+    if(R >= 1e-3) return (R*1e3).toFixed(2) + " mΩ";
+    return (R*1e6).toFixed(2) + " μΩ";
+  }
+
+  function draw(){
+    var w = canvas.parentElement.clientWidth, h = 220;
+    ctx.clearRect(0,0,w,h);
+
+    var l = parseFloat(lenSlider.value);
+    var a = parseFloat(areaSlider.value);
+
+    var blockW = 60 + (l/2)*(w-160);
+    var blockH = 20 + a*22;
+    blockH = Math.min(blockH, 140);
+    var x0 = (w - blockW)/2;
+    var y0 = (h - blockH)/2;
+
+    // slab
+    ctx.fillStyle = "#0D0D0D";
+    ctx.strokeStyle = "#7C3AED";
+    ctx.lineWidth = 2;
+    ctx.fillRect(x0, y0, blockW, blockH);
+    ctx.strokeRect(x0, y0, blockW, blockH);
+
+    // current arrows through it
+    ctx.strokeStyle = "#5B21B6";
+    ctx.fillStyle = "#5B21B6";
+    var rows = Math.max(1, Math.round(blockH/22));
+    for(var r=0;r<rows;r++){
+      var y = y0 + (blockH/(rows+1))*(r+1);
+      ctx.beginPath();
+      ctx.moveTo(x0-24, y);
+      ctx.lineTo(x0+blockW+10, y);
+      ctx.stroke();
+      // arrowhead
+      ctx.beginPath();
+      ctx.moveTo(x0+blockW+10, y);
+      ctx.lineTo(x0+blockW+2, y-4);
+      ctx.lineTo(x0+blockW+2, y+4);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    ctx.fillStyle = "#D6D6D6";
+    ctx.font = "12px Segoe UI";
+    ctx.textAlign = "center";
+    ctx.fillText("length l", x0+blockW/2, y0+blockH+22);
+    ctx.save();
+    ctx.translate(x0-34, y0+blockH/2);
+    ctx.rotate(-Math.PI/2);
+    ctx.fillText("area A", 0, 0);
+    ctx.restore();
+
+    lenVal.textContent = l.toFixed(1) + " m";
+    areaVal.textContent = a.toFixed(1) + " mm²";
+    result.textContent = "R = " + fmtR(compute());
+
+    requestAnimationFrame(draw);
+  }
+
+  [lenSlider, areaSlider, material].forEach(function(el){
+    el.addEventListener("input", function(){});
+  });
+
+  requestAnimationFrame(draw);
+})();
+</script>
+
+</body>
+</html>

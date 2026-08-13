@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drift Velocity &amp; Resistivity - Project Physics</title>
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../../index.html"><span class="brand-mark">P</span> Project Physics</a>
+    <div class="crumbs">
+      <a href="../../../index.html">Home</a><span class="sep">/</span>
+      <a href="../../units/current-electricity.html">Current Electricity</a><span class="sep">/</span>
+      Chapter 2
+    </div>
+  </div>
+</div>
+
+<div class="wrap-narrow">
+
+  <div class="chapter-header">
+    <span class="pill">Chapter 2 of 5</span>
+    <h1>Drift Velocity &amp; Resistivity</h1>
+    <p class="lede">Ohm's law works - but why? Zoom into the wire down to the level of a
+    single electron and the whole thing falls out of one idea: a very slow drift, riding on
+    top of extremely fast, random motion.</p>
+  </div>
+
+  <div class="toc">
+    <h2>In this chapter</h2>
+    <ol>
+      <li><a href="#drift">Drift velocity</a></li>
+      <li><a href="#relation">Current, drift velocity &amp; mobility</a></li>
+      <li><a href="#origin">Where resistivity comes from</a></li>
+      <li><a href="#temp">Temperature dependence of resistivity</a></li>
+      <li><a href="#colorcode">The resistor colour code</a></li>
+      <li><a href="#check">Check yourself</a></li>
+    </ol>
+  </div>
+
+  <!-- ============ 1. DRIFT VELOCITY ============ -->
+  <section class="concept" id="drift">
+    <h2><span class="idx">01</span> Drift velocity</h2>
+    <p>With no electric field, free electrons in a metal are still moving - extremely
+    fast, around 10<sup>5</sup> m/s - but they bounce off the fixed metal ions in
+    completely random directions. Average all those random velocity vectors together and
+    you get exactly zero. No field, no net motion, no current.</p>
+
+    <p>Switch on an electric field, and something subtle happens: between collisions,
+    every electron gets accelerated a little in the same direction. It still collides
+    randomly and its speed after each collision is unaffected - but the tiny bit of
+    directed motion picked up between collisions never fully cancels out anymore. Averaged
+    over all electrons, a slow, steady drift emerges - superimposed on top of the much
+    faster random thermal motion.</p>
+
+    <div class="definition">
+      <b>Drift velocity (v<sub>d</sub>)</b> is the average velocity gained by free
+      electrons in a conductor, in the direction opposite the applied electric field
+      (electrons are negative, so they drift toward higher potential).
+    </div>
+
+    <div class="visual">
+      <div class="visual-label">Interactive - one electron's path, field off vs. on</div>
+      <canvas id="pathCanvas"></canvas>
+      <div class="controls">
+        <button class="btn ghost" id="fieldToggle">Turn field ON</button>
+        <span style="color:var(--muted)">Without a field the path is pure random zig-zag. With a field, watch the same
+        random path get a steady leftward pull.</span>
+      </div>
+      <div class="credit">Original animation, Project Physics - inspired by NCERT Fig. 3.3.</div>
+    </div>
+
+    <div class="formula-box">
+      v<sub>d</sub> = − e E τ / m
+      <span class="unit-note">e = electron charge, E = field strength, τ = average time between collisions (relaxation time), m = electron mass.</span>
+    </div>
+
+    <div class="note-box">
+      <b>Surprising result:</b> even though each electron keeps accelerating and colliding,
+      colliding and accelerating, the <em>average</em> velocity across all electrons settles
+      to a constant value that doesn't depend on time. That constant is the drift velocity.
+    </div>
+  </section>
+
+  <!-- ============ 2. RELATION TO CURRENT ============ -->
+  <section class="concept" id="relation">
+    <h2><span class="idx">02</span> Current, drift velocity &amp; mobility</h2>
+    <p>Because of the drift, charge is steadily transported across any cross-section of
+    the wire. Counting how many electrons cross a section of area A in a time Δt gives a
+    direct link between the microscopic drift and the current you measure with an ammeter:</p>
+
+    <div class="formula-box">
+      I = n e A v<sub>d</sub> &nbsp;&nbsp;&nbsp;&nbsp; j = n e v<sub>d</sub>
+      <span class="unit-note">n = number of free electrons per unit volume, A = cross-sectional area.</span>
+    </div>
+
+    <p>The magnitude of the drift velocity per unit electric field is called
+    <b>mobility (μ)</b> - a measure of how easily charge carriers move through a material.</p>
+
+    <div class="formula-box">
+      μ = v<sub>d</sub> / E = e τ / m
+      <span class="unit-note">SI unit: m² V⁻¹ s⁻¹</span>
+    </div>
+
+    <div class="visual">
+      <div class="visual-label">Interactive - how small is the drift, really?</div>
+      <canvas id="scaleCanvas"></canvas>
+      <div class="controls">
+        <label>Current I <input type="range" id="currentSlider" min="0.5" max="5" value="1.5" step="0.1"></label>
+        <span class="readout" id="currentSliderVal">1.5 A</span>
+      </div>
+      <div class="controls">
+        <span>For a copper wire (n ≈ 8.5 × 10²⁸ m⁻³, A = 1.0 × 10⁻⁷ m²):</span>
+      </div>
+      <div class="controls">
+        <span>Drift speed v<sub>d</sub>:</span><span class="readout" id="vdOut">-</span>
+        <span>Typical thermal speed:</span><span class="readout">≈ 2 × 10² m/s</span>
+      </div>
+      <div class="credit">Original animation, Project Physics. Based on NCERT Example 3.1.</div>
+    </div>
+
+    <div class="note-box">
+      Drift speed comes out to roughly a <b>millimetre per second</b> - about
+      10<sup>-11</sup> times slower than the speed at which the electric field itself
+      establishes across the circuit (close to the speed of light). That's why a bulb
+      lights up <em>instantly</em> when you flip a switch, even though individual electrons
+      are crawling.
+    </div>
+
+    <details class="example">
+      <summary>Worked example - from the textbook</summary>
+      <div class="body">
+        <p><b>Q:</b> Estimate the drift speed in a copper wire of area 1.0 × 10⁻⁷ m²
+        carrying 1.5 A, given n ≈ 8.5 × 10²⁸ m⁻³.</p>
+        <p><b>A:</b> v<sub>d</sub> = I / (n e A)
+        = 1.5 / (8.5×10²⁸ × 1.6×10⁻¹⁹ × 1.0×10⁻⁷) ≈ 1.1 × 10⁻³ m/s ≈ 1.1 mm/s.</p>
+        <p>Compare that with the random thermal speed of a copper atom at room
+        temperature, ≈ 2 × 10² m/s - the drift is about 10⁵ times slower than the chaos
+        it's riding on top of.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- ============ 3. ORIGIN OF RESISTIVITY ============ -->
+  <section class="concept" id="origin">
+    <h2><span class="idx">03</span> Where resistivity comes from</h2>
+    <p>Putting the current–drift relation together with Ohm's law gives resistivity in
+    terms of purely microscopic quantities:</p>
+
+    <div class="formula-box">
+      ρ = m / (n e² τ)
+      <span class="unit-note">Resistivity depends inversely on the free-electron density n and the average time between collisions τ.</span>
+    </div>
+
+    <p>This single equation explains almost every trend you'll meet about resistivity:
+    more free electrons (bigger n) or fewer collisions (bigger τ) both make a material
+    conduct better - lower ρ.</p>
+  </section>
+
+  <!-- ============ 4. TEMPERATURE ============ -->
+  <section class="concept" id="temp">
+    <h2><span class="idx">04</span> Temperature dependence of resistivity</h2>
+    <p>Heat a metal up and its resistivity rises - the ions vibrate more, electrons
+    collide more often, τ falls, and n barely changes. Heat up a semiconductor, though,
+    and resistivity <em>drops</em> - extra thermal energy frees up far more charge
+    carriers than the drop in τ costs you.</p>
+
+    <div class="formula-box">
+      ρ<sub>T</sub> = ρ<sub>0</sub> [ 1 + α (T − T<sub>0</sub>) ]
+      <span class="unit-note">α = temperature coefficient of resistivity. Positive for metals, negative for semiconductors and insulators.</span>
+    </div>
+
+    <div class="visual">
+      <div class="visual-label">Interactive - resistivity vs. temperature</div>
+      <canvas id="tempCanvas"></canvas>
+      <div class="controls">
+        <button class="opt btn ghost" id="btnMetal">Metal (e.g. copper)</button>
+        <button class="opt btn ghost" id="btnAlloy">Alloy (nichrome, manganin)</button>
+        <button class="opt btn ghost" id="btnSemi">Semiconductor</button>
+      </div>
+      <div class="credit">Original animation, Project Physics - based on NCERT Fig. 3.8–3.10.</div>
+    </div>
+
+    <p>Alloys like <b>nichrome, manganin</b> and <b>constantan</b> have α close to zero -
+    their resistance barely changes with temperature, which is exactly why they're used to
+    make standard resistors and heating elements you can rely on.</p>
+  </section>
+
+  <!-- ============ 5. COLOUR CODE ============ -->
+  <section class="concept" id="colorcode">
+    <h2><span class="idx">05</span> The resistor colour code</h2>
+    <p>Carbon resistors are too small to print numbers on, so their value is painted on as
+    coloured bands instead. The first two bands give significant digits, the third gives a
+    power-of-ten multiplier, and the fourth gives the tolerance (how far the real value may
+    stray from the marked one).</p>
+
+    <div class="visual">
+      <div class="visual-label">Interactive - build a resistor and read its value</div>
+      <canvas id="resistorCanvas" style="height:120px"></canvas>
+      <div class="controls">
+        <label>Band 1 <select id="band1"></select></label>
+        <label>Band 2 <select id="band2"></select></label>
+        <label>Multiplier <select id="band3"></select></label>
+        <label>Tolerance <select id="band4"></select></label>
+      </div>
+      <div class="controls">
+        <span>Value:</span><span class="readout" id="resistorValue">-</span>
+      </div>
+      <div class="credit">Original interactive, Project Physics.</div>
+    </div>
+
+    <table class="data">
+      <tr><th>Colour</th><th>Digit</th><th>Multiplier</th><th>Tolerance</th></tr>
+      <tr><td>Black</td><td>0</td><td>10⁰</td><td>-</td></tr>
+      <tr><td>Brown</td><td>1</td><td>10¹</td><td>±1%</td></tr>
+      <tr><td>Red</td><td>2</td><td>10²</td><td>±2%</td></tr>
+      <tr><td>Orange</td><td>3</td><td>10³</td><td>-</td></tr>
+      <tr><td>Yellow</td><td>4</td><td>10⁴</td><td>-</td></tr>
+      <tr><td>Green</td><td>5</td><td>10⁵</td><td>-</td></tr>
+      <tr><td>Blue</td><td>6</td><td>10⁶</td><td>-</td></tr>
+      <tr><td>Violet</td><td>7</td><td>10⁷</td><td>-</td></tr>
+      <tr><td>Grey</td><td>8</td><td>10⁸</td><td>-</td></tr>
+      <tr><td>White</td><td>9</td><td>10⁹</td><td>-</td></tr>
+      <tr><td>Gold</td><td>-</td><td>10⁻¹</td><td>±5%</td></tr>
+      <tr><td>Silver</td><td>-</td><td>10⁻²</td><td>±10%</td></tr>
+      <tr><td>No 4th band</td><td>-</td><td>-</td><td>±20%</td></tr>
+    </table>
+  </section>
+
+  <!-- ============ CHECK ============ -->
+  <section class="concept" id="check">
+    <h2><span class="idx">✓</span> Check yourself</h2>
+
+    <div class="check" data-answer="2">
+      <div class="q">1. With no electric field applied, why is there no net current in a conductor?</div>
+      <div class="opts">
+        <button class="opt" data-explain="Free electrons are always moving thermally, field or not.">Because the free electrons are completely stationary</button>
+        <button class="opt" data-explain="Correct - their motion is random in direction, so the average velocity is zero.">Because their random thermal velocities average to zero</button>
+        <button class="opt" data-explain="Even conductors carry no net current without a field, despite having free electrons.">Because the material is an insulator</button>
+        <button class="opt" data-explain="Collisions happen constantly, with or without a field.">Because electrons never collide with ions</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+
+    <div class="check" data-answer="3">
+      <div class="q">2. Which quantity does resistivity ρ = m/(neτ²)... (careful - spot the correct formula) depend on?</div>
+      <div class="opts">
+        <button class="opt" data-explain="Charge e appears squared, but not as the whole story - n and τ matter too.">Only the electron's charge</button>
+        <button class="opt" data-explain="The conductor's length affects R, not the material property ρ.">The length of the conductor</button>
+        <button class="opt" data-explain="Correct - ρ = m / (n e² τ): it depends on carrier density n and relaxation time τ.">The free-electron density n and relaxation time τ</button>
+        <button class="opt" data-explain="Resistivity is a material property, independent of the current flowing.">The current flowing through it</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+
+    <div class="check" data-answer="1">
+      <div class="q">3. As temperature rises, resistivity of a typical semiconductor:</div>
+      <div class="opts">
+        <button class="opt" data-explain="Correct - more thermal energy frees up more charge carriers, so ρ falls.">Decreases</button>
+        <button class="opt" data-explain="That's the metal trend - semiconductors behave oppositely.">Increases</button>
+        <button class="opt" data-explain="Semiconductor resistivity is clearly temperature-dependent.">Stays exactly constant</button>
+        <button class="opt" data-explain="It's a smooth, predictable decreasing trend, not random.">Changes randomly</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+  </section>
+
+  <div class="chapnav">
+    <a class="prev" href="electric-current-ohms-law.html"><small>Previous</small>← Electric Current &amp; Ohm's Law</a>
+    <a class="next" href="cells-and-combinations.html"><small>Next chapter</small>Cells, EMF &amp; Combinations →</a>
+  </div>
+
+</div>
+
+<footer>
+   © 2026 Project Physics. Created by <a href="https://Subhadeeppaulv.github.io">Subhadeep Paul</a>
+</footer>
+
+<script src="../../../js/site.js"></script>
+<script>
+/* ---------- Visual 1: electron path, field on/off ---------- */
+(function(){
+  var canvas = document.getElementById("pathCanvas");
+  var ctx = PLsetupCanvas(canvas, 220);
+  var btn = document.getElementById("fieldToggle");
+  var fieldOn = false;
+  var path = [];
+  var pos, angle, segLen, drift;
+
+  function reset(){
+    var w = canvas.parentElement.clientWidth;
+    pos = { x: w*0.15, y: 110 };
+    angle = Math.random()*Math.PI*2;
+    segLen = 0;
+    path = [{x:pos.x, y:pos.y}];
+    drift = 0;
+  }
+  reset();
+
+  function step(){
+    var w = canvas.parentElement.clientWidth, h = 220;
+    segLen += 1;
+    var stepSize = 3.2;
+    if(fieldOn){ drift += 0.05; }
+    var dx = Math.cos(angle)*stepSize + drift;
+    var dy = Math.sin(angle)*stepSize;
+    pos.x += dx; pos.y += dy;
+    pos.y = Math.max(20, Math.min(h-20, pos.y));
+
+    if(segLen > 10 + Math.random()*14){
+      angle = Math.random()*Math.PI*2;
+      segLen = 0;
+    }
+    path.push({x:pos.x, y:pos.y});
+    if(path.length > 400) path.shift();
+
+    if(pos.x > w - 15 || pos.x < 15){
+      reset();
+    }
+  }
+
+  function draw(){
+    var w = canvas.parentElement.clientWidth, h = 220;
+    ctx.clearRect(0,0,w,h);
+
+    ctx.fillStyle = "#000000";
+    ctx.fillRect(0,0,w,h);
+
+    if(fieldOn){
+      ctx.strokeStyle = "#EADCFF";
+      ctx.lineWidth = 1;
+      for(var i=0;i<8;i++){
+        var x = 20 + i*(w-40)/7;
+        ctx.beginPath(); ctx.moveTo(x, 12); ctx.lineTo(x-14, h-12); ctx.stroke();
+      }
+      ctx.fillStyle = "#7C3AED";
+      ctx.font = "bold 11px Segoe UI";
+      ctx.textAlign = "right";
+      ctx.fillText("E field →", w-12, 20);
+    }
+
+    step();
+
+    ctx.strokeStyle = "#5B21B6";
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    path.forEach(function(p,i){ if(i===0) ctx.moveTo(p.x,p.y); else ctx.lineTo(p.x,p.y); });
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(pos.x,pos.y,5,0,Math.PI*2);
+    ctx.fillStyle = "#7C3AED";
+    ctx.fill();
+
+    requestAnimationFrame(draw);
+  }
+
+  btn.addEventListener("click", function(){
+    fieldOn = !fieldOn;
+    btn.textContent = fieldOn ? "Turn field OFF" : "Turn field ON";
+    reset();
+  });
+
+  requestAnimationFrame(draw);
+})();
+
+/* ---------- Visual 2: drift speed calculator ---------- */
+(function(){
+  var canvas = document.getElementById("scaleCanvas");
+  var ctx = PLsetupCanvas(canvas, 120);
+  var slider = document.getElementById("currentSlider");
+  var val = document.getElementById("currentSliderVal");
+  var vdOut = document.getElementById("vdOut");
+
+  var n = 8.5e28, e = 1.6e-19, A = 1.0e-7;
+
+  function compute(I){ return I/(n*e*A); } // m/s
+
+  function draw(){
+    var w = canvas.parentElement.clientWidth, h = 120;
+    ctx.clearRect(0,0,w,h);
+    var I = parseFloat(slider.value);
+    var vd = compute(I);
+
+    // log-scale bar comparing drift (mm/s) vs thermal (~200 m/s)
+    var thermal = 200;
+    var vdMM = vd*1000; // mm/s
+
+    ctx.fillStyle = "#D6D6D6";
+    ctx.font = "12px Segoe UI";
+    ctx.textAlign = "left";
+    ctx.fillText("drift speed  ≈ " + vdMM.toFixed(2) + " mm/s", 12, 30);
+    ctx.fillRect(12, 38, Math.max(2, 3), 14);
+    ctx.fillStyle = "#7C3AED";
+    ctx.fillRect(12, 38, Math.min(w-24, 3 + vdMM*8), 14);
+
+    ctx.fillStyle = "#D6D6D6";
+    ctx.fillText("thermal speed ≈ " + thermal + " m/s", 12, 78);
+    ctx.fillStyle = "#DCC9FF";
+    ctx.fillRect(12, 86, w-24, 14);
+
+    vdOut.textContent = vd.toExponential(2) + " m/s";
+    val.textContent = I.toFixed(1) + " A";
+
+    requestAnimationFrame(draw);
+  }
+  slider.addEventListener("input", function(){});
+  requestAnimationFrame(draw);
+})();
+
+/* ---------- Visual 3: resistivity vs temperature ---------- */
+(function(){
+  var canvas = document.getElementById("tempCanvas");
+  var ctx = PLsetupCanvas(canvas, 220);
+  var mode = "metal";
+  document.getElementById("btnMetal").addEventListener("click", function(){ mode="metal"; });
+  document.getElementById("btnAlloy").addEventListener("click", function(){ mode="alloy"; });
+  document.getElementById("btnSemi").addEventListener("click", function(){ mode="semi"; });
+
+  function draw(){
+    var w = canvas.parentElement.clientWidth, h = 220;
+    var padL=46,padB=34,padT=16,padR=16;
+    var plotW=w-padL-padR, plotH=h-padT-padB;
+    ctx.clearRect(0,0,w,h);
+
+    ctx.strokeStyle="#999"; ctx.lineWidth=1;
+    ctx.beginPath();
+    ctx.moveTo(padL,padT); ctx.lineTo(padL,padT+plotH); ctx.lineTo(padL+plotW,padT+plotH);
+    ctx.stroke();
+    ctx.fillStyle="#AAAAAA"; ctx.font="11px Segoe UI"; ctx.textAlign="center";
+    ctx.fillText("Temperature T →", padL+plotW/2, h-6);
+    ctx.save(); ctx.translate(14, padT+plotH/2); ctx.rotate(-Math.PI/2);
+    ctx.fillText("Resistivity ρ", 0,0); ctx.restore();
+
+    ctx.strokeStyle="#7C3AED"; ctx.lineWidth=2.5;
+    ctx.beginPath();
+    for(var x=0;x<=100;x++){
+      var t = x/100;
+      var y;
+      if(mode==="metal") y = 0.15 + 0.75*t;
+      else if(mode==="alloy") y = 0.45 + 0.05*t;
+      else y = 0.95*Math.exp(-3.2*t) + 0.05;
+      var px = padL + t*plotW;
+      var py = padT + plotH - y*plotH;
+      if(x===0) ctx.moveTo(px,py); else ctx.lineTo(px,py);
+    }
+    ctx.stroke();
+
+    ctx.fillStyle="#5B21B6"; ctx.font="bold 12px Segoe UI"; ctx.textAlign="left";
+    var label = mode==="metal" ? "metal - ρ rises with T" : (mode==="alloy" ? "alloy (nichrome/manganin) - nearly flat" : "semiconductor - ρ falls with T");
+    ctx.fillText(label, padL+8, padT+18);
+
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+
+/* ---------- Visual 4: resistor colour code ---------- */
+(function(){
+  var digitColors = [
+    ["Black","#1a1a1a",0], ["Brown","#8B4513",1], ["Red","#D32F2F",2],
+    ["Orange","#F57C00",3], ["Yellow","#FBC02D",4], ["Green","#388E3C",5],
+    ["Blue","#1976D2",6], ["Violet","#7B1FA2",7], ["Grey","#9E9E9E",8], ["White","#FAFAFA",9]
+  ];
+  var multColors = [
+    ["Black","#1a1a1a",1], ["Brown","#8B4513",10], ["Red","#D32F2F",100],
+    ["Orange","#F57C00",1000], ["Yellow","#FBC02D",10000], ["Green","#388E3C",100000],
+    ["Blue","#1976D2",1000000], ["Gold","#D4AF37",0.1], ["Silver","#C0C0C0",0.01]
+  ];
+  var tolColors = [
+    ["Brown","#8B4513","±1%"], ["Red","#D32F2F","±2%"], ["Gold","#D4AF37","±5%"], ["Silver","#C0C0C0","±10%"]
+  ];
+
+  function fill(select, list, defaultIndex){
+    list.forEach(function(item, i){
+      var opt = document.createElement("option");
+      opt.value = i;
+      opt.textContent = item[0];
+      select.appendChild(opt);
+    });
+    select.selectedIndex = defaultIndex;
+  }
+
+  var b1 = document.getElementById("band1");
+  var b2 = document.getElementById("band2");
+  var b3 = document.getElementById("band3");
+  var b4 = document.getElementById("band4");
+  fill(b1, digitColors, 2);   // red
+  fill(b2, digitColors, 7);   // violet
+  fill(b3, multColors, 2);    // red -> x100
+  fill(b4, tolColors, 2);     // gold
+
+  var canvas = document.getElementById("resistorCanvas");
+  var ctx = PLsetupCanvas(canvas, 120);
+  var out = document.getElementById("resistorValue");
+
+  function fmtOhms(v){
+    if(v >= 1e6) return (v/1e6).toFixed(2) + " MΩ";
+    if(v >= 1e3) return (v/1e3).toFixed(2) + " kΩ";
+    return v.toFixed(2) + " Ω";
+  }
+
+  function draw(){
+    var w = canvas.parentElement.clientWidth, h = 120;
+    ctx.clearRect(0,0,w,h);
+
+    var bodyX = w*0.15, bodyY = h/2-22, bodyW = w*0.7, bodyH = 44;
+
+    // leads
+    ctx.strokeStyle = "#999"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(0, h/2); ctx.lineTo(bodyX, h/2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(bodyX+bodyW, h/2); ctx.lineTo(w, h/2); ctx.stroke();
+
+    // body
+    ctx.fillStyle = "#EBD9B8";
+    ctx.strokeStyle = "#c9ad7a";
+    roundRect(ctx, bodyX, bodyY, bodyW, bodyH, 18);
+    ctx.fill(); ctx.stroke();
+
+    var d1 = digitColors[b1.selectedIndex];
+    var d2 = digitColors[b2.selectedIndex];
+    var m  = multColors[b3.selectedIndex];
+    var t  = tolColors[b4.selectedIndex];
+    var bands = [d1, d2, m, t];
+    var bandW = 10;
+    var startX = bodyX + bodyW*0.28;
+    var gap = (bodyW*0.55)/3;
+    bands.forEach(function(band, i){
+      ctx.fillStyle = band[1];
+      ctx.fillRect(startX + i*gap, bodyY+2, bandW, bodyH-4);
+    });
+
+    var value = (d1[2]*10 + d2[2]) * m[2];
+    out.textContent = fmtOhms(value) + " " + t[2];
+
+    requestAnimationFrame(draw);
+  }
+
+  function roundRect(ctx,x,y,w,h,r){
+    ctx.beginPath();
+    ctx.moveTo(x+r,y);
+    ctx.arcTo(x+w,y,x+w,y+h,r);
+    ctx.arcTo(x+w,y+h,x,y+h,r);
+    ctx.arcTo(x,y+h,x,y,r);
+    ctx.arcTo(x,y,x+w,y,r);
+    ctx.closePath();
+  }
+
+  [b1,b2,b3,b4].forEach(function(s){ s.addEventListener("change", function(){}); });
+  requestAnimationFrame(draw);
+})();
+</script>
+
+</body>
+</html>

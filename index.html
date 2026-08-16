@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Learn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0d;
+    --card:#131317;
+    --card-hover:#18181d;
+    --line:#26262c;
+    --ink:#f5f5f7;
+    --ink-soft:#9a9aa6;
+    --ink-faint:#68686f;
+
+    --physics:#8b6bf2;
+    --physics-soft-bg:#f2eefd;
+    --physics-soft-text:#6d3fd6;
+
+    --test:#f0a93b;
+    --test-soft-bg:#fdf1de;
+    --test-soft-text:#b0700c;
+  }
+
+  *{box-sizing:border-box;}
+  html{ overflow-x:hidden; }
+  body{
+    margin:0;
+    overflow-x:hidden;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  a{color:inherit; text-decoration:none;}
+  *:focus-visible{ outline:2px solid var(--physics); outline-offset:3px; border-radius:4px; }
+
+  .wrap{
+    max-width:1000px;
+    margin:0 auto;
+    padding-left:clamp(20px, 5vw, 40px);
+    padding-right:clamp(20px, 5vw, 40px);
+  }
+
+  /* ---------- header ---------- */
+  header{
+    padding-top:clamp(24px, 5vw, 34px);
+    padding-bottom:clamp(20px, 4vw, 30px);
+    border-bottom:1px solid var(--line);
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:17px;
+    font-weight:700;
+  }
+  .brand-mark{
+    width:32px; height:32px;
+    border-radius:9px;
+    background:var(--physics);
+    color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-weight:800;
+    font-size:15px;
+    flex-shrink:0;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding-top:clamp(40px, 8vw, 76px);
+    padding-bottom:clamp(36px, 6vw, 60px);
+  }
+  .eyebrow{
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    margin:0 0 clamp(12px, 2vw, 18px);
+  }
+  h1{
+    font-weight:800;
+    font-size:clamp(30px, 6.5vw, 56px);
+    line-height:1.1;
+    letter-spacing:-.02em;
+    margin:0 0 clamp(14px, 2.5vw, 22px);
+    max-width:15ch;
+  }
+  h1 span{ color:var(--physics); }
+  .hero p{
+    font-size:clamp(14.5px, 1.8vw, 16px);
+    line-height:1.65;
+    color:var(--ink-soft);
+    max-width:52ch;
+    margin:0;
+  }
+
+  /* ---------- project index ---------- */
+  .index-label{
+    font-size:12.5px;
+    font-weight:600;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    padding-bottom:14px;
+    border-bottom:1px solid var(--line);
+    margin:0 0 clamp(18px, 3vw, 26px);
+  }
+
+  .projects{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:clamp(14px, 2.5vw, 20px);
+    padding-bottom:clamp(48px, 8vw, 72px);
+  }
+  @media (max-width: 700px){
+    .projects{ grid-template-columns:1fr; }
+  }
+
+  .card{
+    display:flex;
+    flex-direction:column;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:clamp(22px, 3.5vw, 30px) clamp(20px, 3vw, 28px);
+    transition:background .2s ease, border-color .2s ease, transform .2s ease;
+  }
+  .card:hover{
+    background:var(--card-hover);
+    border-color:#33333b;
+    transform:translateY(-2px);
+  }
+
+  .pill{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.03em;
+    padding:6px 13px;
+    border-radius:999px;
+    width:fit-content;
+    margin-bottom:18px;
+  }
+  .card.physics .pill{ background:var(--physics-soft-bg); color:var(--physics-soft-text); }
+  .card.test .pill{ background:var(--test-soft-bg); color:var(--test-soft-text); }
+
+  .card h2{
+    font-weight:700;
+    font-size:clamp(20px, 2.6vw, 24px);
+    line-height:1.28;
+    letter-spacing:-.01em;
+    margin:0 0 12px;
+  }
+  .card p{
+    font-size:14.5px;
+    line-height:1.6;
+    color:var(--ink-soft);
+    margin:0 0 20px;
+  }
+
+  .chip-list{
+    list-style:none;
+    margin:0 0 22px;
+    padding:0;
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .chip-list li{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    border:1px solid var(--line);
+    background:#0d0d10;
+    padding:5px 11px;
+    border-radius:7px;
+  }
+  .chip-list li.locked{ opacity:.5; }
+
+  .card-foot{
+    margin-top:auto;
+    padding-top:4px;
+  }
+
+  .enter{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:14.5px;
+    font-weight:600;
+  }
+  .card.physics .enter{ color:var(--physics); }
+  .card.test .enter{ color:var(--test); }
+  .enter svg{ transition:transform .2s ease; }
+  .card:hover .enter svg{ transform:translateX(3px); }
+
+  /* ---------- team ---------- */
+  .team-section{
+    padding-bottom:clamp(48px, 8vw, 72px);
+  }
+
+  .team-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:clamp(14px, 2.5vw, 20px);
+  }
+  @media (max-width: 700px){
+    .team-grid{ grid-template-columns:1fr; }
+  }
+
+  .team-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    overflow:hidden;
+    transition:background .2s ease, border-color .2s ease, transform .2s ease;
+  }
+  .team-card:hover{
+    background:var(--card-hover);
+    border-color:#33333b;
+    transform:translateY(-2px);
+  }
+
+  .photo{
+    width:100%;
+    aspect-ratio:1 / 1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+  }
+  .photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+  }
+  .photo-fallback{
+    font-weight:800;
+    font-size:clamp(48px, 12vw, 72px);
+    color:rgba(255,255,255,.85);
+  }
+  .team-card.member-a .photo{ background:linear-gradient(135deg, var(--physics), #4a2fa8); }
+  .team-card.member-b .photo{ background:linear-gradient(135deg, var(--test), #a3670a); }
+
+  .team-body{
+    padding:clamp(20px, 3vw, 26px) clamp(20px, 3vw, 28px) clamp(22px, 3.5vw, 30px);
+  }
+
+  .team-card h3{
+    font-weight:700;
+    font-size:19px;
+    letter-spacing:-.01em;
+    margin:0 0 4px;
+  }
+  .team-role{
+    font-size:12.5px;
+    font-weight:700;
+    letter-spacing:.03em;
+    margin:0 0 16px;
+  }
+  .team-card.member-a .team-role{ color:var(--physics); }
+  .team-card.member-b .team-role{ color:var(--test); }
+
+  .team-card p.bio{
+    font-size:14.5px;
+    line-height:1.6;
+    color:var(--ink-soft);
+    margin:0 0 18px;
+  }
+
+  .team-links{
+    display:flex;
+    gap:14px;
+  }
+  .team-links a{
+    font-size:13px;
+    font-weight:600;
+    color:var(--ink-soft);
+    border-bottom:1px solid var(--line);
+  }
+  .team-links a:hover{ color:var(--ink); border-color:var(--ink-soft); }
+
+  /* ---------- footer ---------- */
+  footer{
+    border-top:1px solid var(--line);
+    padding-top:clamp(22px, 4vw, 30px);
+    padding-bottom:calc(clamp(40px, 8vw, 64px) + env(safe-area-inset-bottom, 0px));
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:8px 16px;
+    font-size:12.5px;
+    color:var(--ink-faint);
+  }
+  footer a{ color:var(--ink-soft); border-bottom:1px solid var(--line); }
+  footer a:hover{ color:var(--ink); border-color:var(--ink-soft); }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="brand">
+    Project Learn 
+  </div>
+</header>
+
+<section class="wrap hero">
+  <p class="eyebrow">Two self-contained learning projects</p>
+  <h1>Two ways in, <span>one</span> place to start.</h1>
+  <p>Project Learn is the front door to a small set of interactive learning tools - one for building intuition in physics, one for testing what's already stuck. Pick a track below.</p>
+</section>
+
+<section class="wrap">
+  <p class="index-label">The projects</p>
+  <div class="projects">
+
+    <a class="card physics" href="https://Subhadeeppaulv.github.io/Project_learn/Project_physics" target="_blank" rel="noopener">
+      <span class="pill">Project Physics</span>
+      <h2>Understand concepts, don't just read them.</h2>
+      <p>Dense textbook paragraphs turned into things you can see move — diagrams, animations, and live simulations you can drag and tweak.</p>
+      <ul class="chip-list">
+        <li>Current Electricity</li>
+        <li class="locked">Moving Charges &amp; Magnetism</li>
+        <li class="locked">Electromagnetic Induction</li>
+      </ul>
+      <div class="card-foot">
+        <span class="enter">Enter Project Physics
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </div>
+    </a>
+
+    <a class="card test" href="https://Subhadeeppaulv.github.io/Project_learn/Project_test" target="_blank" rel="noopener">
+      <span class="pill">Project Test</span>
+      <h2>The MCQ practice site.</h2>
+      <p>A self-contained practice hub split into two independent tracks. Questions reshuffle fresh every attempt, so no run feels the same.</p>
+      <ul class="chip-list">
+        <li>Science</li>
+        <li>Arts &amp; Humanities</li>
+      </ul>
+      <div class="card-foot">
+        <span class="enter">Enter Project Test
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<footer class="wrap">
+  <span>© 2026 Project Learn</span>
+  <span>Created by <a href="https://Subhadeeppaulv.github.io" target="_blank" rel="noopener">Subhadeep Paul</a></span>
+</footer>
+
+</body>
+</html>

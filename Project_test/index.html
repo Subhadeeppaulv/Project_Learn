@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-X2BMZQZXN4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-X2BMZQZXN4');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Test — MCQ Practice Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#000000;
+    --surface:#0D0D0F;
+    --surface-soft:#151417;
+    --ink:#F2F0F7;
+    --muted:#9C97AF;
+    --line:#242229;
+    --purple-600:#7C3AED;
+    --purple-100:#EDE7FC;
+    --science:#B8752F;
+    --science-bg:rgba(184,117,47,0.14);
+    --arts:#B8752F;
+    --arts-bg:rgba(184,117,47,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  h1,h2,h3,.serif{font-family:'Fraunces',serif;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+
+  .wrap{max-width:1040px; margin:0 auto; padding:0 24px;}
+
+  /* Header / ledger strip */
+  header{
+    border-bottom:1px solid var(--line);
+    padding:20px 0;
+  }
+  .brand-row{display:flex; align-items:center; justify-content:space-between;}
+  .brand-title{font-size:20px; font-weight:700; letter-spacing:0.01em; color:#fff;}
+  .brand-sub{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--muted);
+  }
+
+  /* Hero */
+  .hero{padding:64px 0 40px;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--purple-600); margin-bottom:18px; display:block;
+  }
+  .hero h1{
+    font-size:clamp(34px,5vw,52px);
+    font-weight:600;
+    line-height:1.08;
+    letter-spacing:-0.01em;
+    max-width:720px;
+    color:#fff;
+  }
+  .hero p{
+    margin-top:18px;
+    font-size:17px;
+    line-height:1.6;
+    color:var(--muted);
+    max-width:560px;
+  }
+
+  /* Two wings */
+  .wings{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:0;
+    border:1px solid var(--line);
+    border-radius:18px;
+    overflow:hidden;
+    margin:48px 0 64px;
+    position:relative;
+  }
+  .wings::after{
+    content:"";
+    position:absolute; top:0; bottom:0; left:50%;
+    width:1px; background:var(--line);
+  }
+  .wing{
+    background:var(--surface);
+    padding:40px 36px 36px;
+    text-decoration:none;
+    color:inherit;
+    display:flex;
+    flex-direction:column;
+    transition:background 0.25s ease, transform 0.25s ease;
+    position:relative;
+  }
+  .wing:hover{transform:translateY(-2px);}
+  .wing.science:hover{background:var(--science-bg);}
+  .wing.arts:hover{background:var(--arts-bg);}
+
+  .wing-tag{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px; letter-spacing:0.12em; text-transform:uppercase;
+    padding:4px 10px; border-radius:100px;
+    width:fit-content; margin-bottom:22px;
+    border:1px solid currentColor;
+  }
+  .wing.science .wing-tag{color:var(--science);}
+  .wing.arts .wing-tag{color:var(--arts);}
+
+  .wing h2{font-size:28px; font-weight:600; margin-bottom:10px; color:#fff;}
+  .wing p.desc{color:var(--muted); font-size:14.5px; line-height:1.55; margin-bottom:26px;}
+
+  .subject-tags{
+    display:flex; flex-wrap:wrap; gap:8px;
+    margin-bottom:32px;
+  }
+  .subject-tags span{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:var(--ink);
+    background:var(--surface-soft);
+    border:1px solid var(--line);
+    padding:5px 10px;
+    border-radius:6px;
+  }
+
+  .enter-row{
+    margin-top:auto;
+    display:flex; align-items:center; gap:8px;
+    font-weight:600; font-size:15px;
+  }
+  .wing.science .enter-row{color:var(--science);}
+  .wing.arts .enter-row{color:var(--arts);}
+  .enter-row .arrow{transition:transform 0.2s ease;}
+  .wing:hover .arrow{transform:translateX(4px);}
+
+  @media (max-width:720px){
+    .wings{grid-template-columns:1fr;}
+    .wings::after{display:none;}
+    .wing{border-bottom:1px solid var(--line);}
+    .wing:last-child{border-bottom:none;}
+  }
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:24px 0 40px;
+    color:var(--muted);
+    font-size:13px;
+  }
+</style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap brand-row">
+      <div class="brand-title">Project Test</div>
+      <div class="brand-sub">MCQ Practice Hub</div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <section class="hero">
+      <span class="eyebrow">WELCOME !!</span>
+      <h1>Project Test,<br> the MCQ practice site !!</h1>
+      <p>Project Test is a self-contained MCQ practice site, split into two independent tracks. Click on a section below to start a set of questions in that subject - the order is reshuffled fresh every attempt.</p>
+    </section>
+
+    <div class="wings">
+      <a class="wing science" href="./science/index.html">
+        <span class="wing-tag">Science</span>
+        <h2 class="serif">Science</h2>
+        <p class="desc">Core science &amp; maths questions, sorted by subject.</p>
+        <div class="subject-tags">
+          <span>Physics</span>
+          <span>Chemistry</span>
+          <span>Biology</span>
+          <span>Maths</span>
+        </div>
+        <div class="enter-row">Enter Science <span class="arrow">→</span></div>
+      </a>
+
+      <a class="wing arts" href="./arts/index.html">
+        <span class="wing-tag">Arts &amp; Humanities</span>
+        <h2 class="serif">Arts &amp; Humanities</h2>
+        <p class="desc">Social science &amp; humanities questions, sorted by subject.</p>
+        <div class="subject-tags">
+          <span>History</span>
+          <span>Geography</span>
+          <span>Economics</span>
+          <span>Political Science</span>
+          <span>Psychology</span>
+          <span>Sociology</span>
+        </div>
+        <div class="enter-row">Enter Arts &amp; Humanities <span class="arrow">→</span></div>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap">
+   © 2026 Project Test. Created by <a href="https://Subhadeeppaulv.github.io">Subhadeep Paul</a>
+   </div>
+</footer>
+
+</body>
+</html>

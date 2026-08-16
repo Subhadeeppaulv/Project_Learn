@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cells, EMF &amp; Combinations - Project Physics</title>
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../../index.html"><span class="brand-mark">P</span> Project Physics</a>
+    <div class="crumbs">
+      <a href="../../../index.html">Home</a><span class="sep">/</span>
+      <a href="../../units/current-electricity.html">Current Electricity</a><span class="sep">/</span>
+      Chapter 3
+    </div>
+  </div>
+</div>
+
+<div class="wrap-narrow">
+
+  <div class="chapter-header">
+    <span class="pill">Chapter 3 of 5</span>
+    <h1>Cells, EMF &amp; Combinations</h1>
+    <p class="lede">What actually keeps a current flowing, why a battery's voltage sags
+    under load, and how resistors and cells behave once you start wiring several of them
+    together.</p>
+  </div>
+
+  <div class="toc">
+    <h2>In this chapter</h2>
+    <ol>
+      <li><a href="#emf">EMF &amp; internal resistance</a></li>
+      <li><a href="#cellsim">Interactive circuit</a></li>
+      <li><a href="#resistors">Resistors in series &amp; parallel</a></li>
+      <li><a href="#cells">Cells in series &amp; parallel</a></li>
+      <li><a href="#check">Check yourself</a></li>
+    </ol>
+  </div>
+
+  <!-- ============ 1. EMF ============ -->
+  <section class="concept" id="emf">
+    <h2><span class="idx">01</span> EMF &amp; internal resistance</h2>
+    <p>A cell needs some mechanism to keep pushing charge around a circuit against the
+    resistance it meets - that "push" is supplied by the chemical reactions inside it.</p>
+
+    <div class="definition">
+      <b>Electromotive force (EMF, ε)</b> is the potential difference between a cell's
+      terminals when <em>no</em> current is flowing - an open circuit. Despite the name,
+      it isn't a force at all; it's a voltage, and the name survives purely for historical
+      reasons.
+    </div>
+
+    <p>The electrolyte inside every cell also resists the flow of charge through it - this
+    is the cell's <b>internal resistance, r</b>. The moment current actually flows,
+    some of the EMF is "used up" pushing charge through this internal resistance, so the
+    voltage you'd measure across the terminals - the <b>terminal voltage, V</b> - is a
+    little less than ε.</p>
+
+    <div class="formula-box">
+      V = ε − I r
+      <span class="unit-note">I = current drawn from the cell. The larger the current, the more the terminal voltage sags below the EMF.</span>
+    </div>
+
+    <p>Combine this with Ohm's law for the external resistor (V = IR) and you get the
+    current actually delivered by the cell:</p>
+
+    <div class="formula-box">
+      I = ε / (R + r)
+      <span class="unit-note">Maximum possible current (R = 0, a short circuit): I<sub>max</sub> = ε / r - most real cells cap the safe current well below this to avoid damage.</span>
+    </div>
+
+    <div class="note-box">
+      <b>Charging, not discharging:</b> when a battery is being charged by an even higher
+      external voltage, current is forced <em>into</em> its positive terminal, and the sign
+      flips: V = ε + I r, so the terminal voltage actually exceeds the EMF while charging.
+    </div>
+  </section>
+
+  <!-- ============ 2. INTERACTIVE CIRCUIT ============ -->
+  <section class="concept" id="cellsim">
+    <h2><span class="idx">02</span> Interactive - EMF, internal resistance &amp; terminal voltage</h2>
+    <div class="visual">
+      <div class="visual-label">Drag the sliders and watch the circuit respond</div>
+      <canvas id="cellCanvas"></canvas>
+      <div class="controls">
+        <label>EMF ε <input type="range" id="emfSlider" min="2" max="20" value="12" step="1"></label>
+        <span class="readout" id="emfVal">12 V</span>
+        <label>Internal resistance r <input type="range" id="rSlider" min="0" max="5" value="1" step="0.2"></label>
+        <span class="readout" id="rVal">1 Ω</span>
+        <label>External R <input type="range" id="RSlider" min="1" max="20" value="5" step="0.5"></label>
+        <span class="readout" id="RVal">5 Ω</span>
+      </div>
+      <div class="controls">
+        <span>Current I:</span><span class="readout" id="iOut">-</span>
+        <span>Terminal voltage V:</span><span class="readout" id="vOut">-</span>
+      </div>
+      <div class="credit">Original animation, Project Physics.</div>
+    </div>
+  </section>
+
+  <!-- ============ 3. RESISTOR COMBINATIONS ============ -->
+  <section class="concept" id="resistors">
+    <h2><span class="idx">03</span> Resistors in series &amp; parallel</h2>
+
+    <h3>Series</h3>
+    <p>Resistors chained end to end carry the <b>same current</b>, but each takes its own
+    share of the voltage.</p>
+    <div class="formula-box">R<sub>series</sub> = R₁ + R₂ + R₃ + ...</div>
+
+    <h3>Parallel</h3>
+    <p>Resistors wired across the same two points share the <b>same voltage</b>, but split
+    the current between them - more paths mean less overall resistance.</p>
+    <div class="formula-box">1/R<sub>parallel</sub> = 1/R₁ + 1/R₂ + 1/R₃ + ...</div>
+
+    <div class="visual">
+      <div class="visual-label">Interactive - build a series or parallel network</div>
+      <canvas id="networkCanvas"></canvas>
+      <div class="controls">
+        <button class="btn ghost" id="modeSeries">Series</button>
+        <button class="btn ghost" id="modeParallel">Parallel</button>
+      </div>
+      <div class="controls">
+        <label>R₁ <input type="range" id="r1Slider" min="1" max="20" value="4" step="1"></label>
+        <span class="readout" id="r1Val">4Ω</span>
+        <label>R₂ <input type="range" id="r2Slider" min="1" max="20" value="6" step="1"></label>
+        <span class="readout" id="r2Val">6Ω</span>
+        <label>R₃ <input type="range" id="r3Slider" min="1" max="20" value="8" step="1"></label>
+        <span class="readout" id="r3Val">8Ω</span>
+      </div>
+      <div class="controls">
+        <span>Equivalent resistance:</span><span class="readout" id="reqOut">-</span>
+        <span>Supply: 12 V →</span>
+        <span>Total current:</span><span class="readout" id="itotOut">-</span>
+      </div>
+      <div class="credit">Original animation, Project Physics.</div>
+    </div>
+
+    <div class="note-box">
+      <b>Quick intuition:</b> series always gives you <em>more</em> resistance than the
+      biggest single resistor in the chain. Parallel always gives you <em>less</em>
+      resistance than the smallest single resistor in the group.
+    </div>
+  </section>
+
+  <!-- ============ 4. CELLS IN SERIES/PARALLEL ============ -->
+  <section class="concept" id="cells">
+    <h2><span class="idx">04</span> Cells in series &amp; parallel</h2>
+
+    <h3>Series</h3>
+    <p>Connect the negative terminal of one cell to the positive terminal of the next, and
+    EMFs simply add - as do internal resistances.</p>
+    <div class="formula-box">
+      ε<sub>eq</sub> = ε₁ + ε₂ + ... + ε<sub>n</sub> &nbsp;&nbsp;&nbsp;&nbsp;
+      r<sub>eq</sub> = r₁ + r₂ + ... + r<sub>n</sub>
+    </div>
+    <p>If a cell is connected the "wrong way round" within the series chain, its EMF
+    subtracts instead of adding.</p>
+
+    <h3>Parallel</h3>
+    <p>Connect same-polarity terminals together, and the combination behaves like one
+    bigger cell of the same chemistry:</p>
+    <div class="formula-box">
+      1/r<sub>eq</sub> = 1/r₁ + 1/r₂ + ... &nbsp;&nbsp;&nbsp;&nbsp;
+      ε<sub>eq</sub>/r<sub>eq</sub> = ε₁/r₁ + ε₂/r₂ + ...
+    </div>
+
+    <table class="data">
+      <tr><th>Goal</th><th>Best arrangement</th><th>Why</th></tr>
+      <tr><td>Maximise current when R ≫ internal resistance</td><td>Series</td><td>n times the EMF, current ≈ nε/R</td></tr>
+      <tr><td>Maximise current when R ≪ internal resistance</td><td>Parallel</td><td>internal resistance drops n-fold</td></tr>
+    </table>
+  </section>
+
+  <!-- ============ CHECK ============ -->
+  <section class="concept" id="check">
+    <h2><span class="idx">✓</span> Check yourself</h2>
+
+    <div class="check" data-answer="2">
+      <div class="q">1. A cell's terminal voltage is always ______ its EMF, once current is drawn from it.</div>
+      <div class="opts">
+        <button class="opt" data-explain="V = ε − Ir, so it's less than ε, not more (while discharging).">greater than</button>
+        <button class="opt" data-explain="Correct - some EMF is used up driving current through the internal resistance.">less than</button>
+        <button class="opt" data-explain="It only equals ε in the special case of zero current (open circuit).">exactly equal to</button>
+        <button class="opt" data-explain="It's predictable - always V = ε − Ir.">unrelated to</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+
+    <div class="check" data-answer="3">
+      <div class="q">2. Three resistors of 2Ω, 3Ω and 6Ω are connected in parallel. Their equivalent resistance is:</div>
+      <div class="opts">
+        <button class="opt" data-explain="That's the series sum, not the parallel result.">11 Ω</button>
+        <button class="opt" data-explain="Too high - parallel resistance must be less than the smallest resistor (2Ω).">3.67 Ω</button>
+        <button class="opt" data-explain="Correct - 1/R = 1/2+1/3+1/6 = 1 ⟹ R = 1 Ω.">1 Ω</button>
+        <button class="opt" data-explain="That's just the smallest resistor's value, not the combination.">2 Ω</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+
+    <div class="check" data-answer="1">
+      <div class="q">3. Resistors in series always carry:</div>
+      <div class="opts">
+        <button class="opt" data-explain="Correct - there's only one path, so the same current flows through every resistor.">The same current</button>
+        <button class="opt" data-explain="It's voltage that's shared out differently in series - current stays the same.">The same voltage</button>
+        <button class="opt" data-explain="Current in series is identical everywhere along the chain.">Different currents, depending on R</button>
+        <button class="opt" data-explain="Series resistors always carry current when part of a closed circuit.">No current at all</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+  </section>
+
+  <div class="chapnav">
+    <a class="prev" href="drift-velocity.html"><small>Previous</small>← Drift Velocity &amp; Resistivity</a>
+    <a class="next" href="kirchhoff-wheatstone.html"><small>Next chapter</small>Kirchhoff's Rules &amp; Wheatstone Bridge →</a>
+  </div>
+
+</div>
+
+<footer>
+   © 2026 Project Physics. Created by <a href="https://Subhadeeppaulv.github.io">Subhadeep Paul</a>
+</footer>
+
+<script src="../../../js/site.js"></script>
+<script>
+/* ---------- Visual 1: cell + external resistor circuit ---------- */
+(function(){
+  var canvas = document.getElementById("cellCanvas");
+  var ctx = PLsetupCanvas(canvas, 240);
+  var emfS = document.getElementById("emfSlider");
+  var rS = document.getElementById("rSlider");
+  var RS = document.getElementById("RSlider");
+  var emfVal = document.getElementById("emfVal");
+  var rVal = document.getElementById("rVal");
+  var RVal = document.getElementById("RVal");
+  var iOut = document.getElementById("iOut");
+  var vOut = document.getElementById("vOut");
+
+  var t = 0;
+
+  function draw(){
+    var w = canvas.parentElement.clientWidth, h = 240;
+    ctx.clearRect(0,0,w,h);
+
+    var emf = parseFloat(emfS.value), r = parseFloat(rS.value), R = parseFloat(RS.value);
+    var I = emf/(R+r);
+    var V = emf - I*r;
+
+    var top = 50, bottom = 190, left = 60, right = w-60;
+
+    ctx.strokeStyle = "#D6D6D6"; ctx.lineWidth = 2.5;
+    // loop: left wire down, bottom wire, right wire up, top wire (with cell in top, resistor implied on right label)
+    ctx.beginPath();
+    ctx.moveTo(left, top); ctx.lineTo(left, bottom);
+    ctx.lineTo(right, bottom); ctx.lineTo(right, top);
+    ctx.lineTo(left, top);
+    ctx.stroke();
+
+    // battery symbol on left wire, mid-height
+    var midY = (top+bottom)/2;
+    ctx.clearRect(left-10, midY-18, 20, 36);
+    ctx.beginPath(); ctx.moveTo(left,top); ctx.lineTo(left, midY-16); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(left,midY+16); ctx.lineTo(left, bottom); ctx.stroke();
+    ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(left-10,midY-10); ctx.lineTo(left+10,midY-10); ctx.stroke();
+    ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(left-6,midY+10); ctx.lineTo(left+6,midY+10); ctx.stroke();
+    ctx.fillStyle="#5B21B6"; ctx.font="bold 11px Segoe UI"; ctx.textAlign="left";
+    ctx.fillText("ε, r", left+16, midY-4);
+
+    // resistor zigzag on top wire
+    var rx0 = left + (right-left)*0.35, rx1 = left + (right-left)*0.65;
+    ctx.clearRect(rx0-4, top-10, (rx1-rx0)+8, 20);
+    ctx.strokeStyle="#D6D6D6"; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.moveTo(left, top); ctx.lineTo(rx0, top);
+    var zig = 6, segs = 6, segw = (rx1-rx0)/segs;
+    for(var i=0;i<segs;i++){
+      var xx = rx0 + i*segw + segw/2;
+      ctx.lineTo(xx, top + (i%2===0 ? -zig : zig));
+    }
+    ctx.lineTo(rx1, top); ctx.lineTo(right, top);
+    ctx.stroke();
+    ctx.fillStyle="#D6D6D6"; ctx.textAlign="center";
+    ctx.fillText("R", (rx0+rx1)/2, top-16);
+
+    // current dots
+    var perim = [];
+    var pts = [[left,top],[left,bottom],[right,bottom],[right,top],[left,top]];
+    var speed = 0.6 + I*3;
+    t += speed;
+    var totalLen = 0, segLens=[];
+    for(var s=0;s<pts.length-1;s++){
+      var dx=pts[s+1][0]-pts[s][0], dy=pts[s+1][1]-pts[s][1];
+      var len=Math.sqrt(dx*dx+dy*dy); segLens.push(len); totalLen+=len;
+    }
+    for(var k=0;k<4;k++){
+      var pos = (t*1.2 + k*(totalLen/4)) % totalLen;
+      var acc=0;
+      for(var s2=0;s2<segLens.length;s2++){
+        if(pos <= acc+segLens[s2]){
+          var frac=(pos-acc)/segLens[s2];
+          var x = pts[s2][0] + (pts[s2+1][0]-pts[s2][0])*frac;
+          var y = pts[s2][1] + (pts[s2+1][1]-pts[s2][1])*frac;
+          ctx.beginPath(); ctx.arc(x,y,4.5,0,Math.PI*2);
+          ctx.fillStyle="#7C3AED"; ctx.fill();
+          break;
+        }
+        acc += segLens[s2];
+      }
+    }
+
+    emfVal.textContent = emf.toFixed(0)+" V";
+    rVal.textContent = r.toFixed(1)+" Ω";
+    RVal.textContent = R.toFixed(1)+" Ω";
+    iOut.textContent = I.toFixed(2)+" A";
+    vOut.textContent = V.toFixed(2)+" V";
+
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+
+/* ---------- Visual 2: series / parallel network builder ---------- */
+(function(){
+  var canvas = document.getElementById("networkCanvas");
+  var ctx = PLsetupCanvas(canvas, 240);
+  var mode = "series";
+  document.getElementById("modeSeries").addEventListener("click", function(){ mode="series"; });
+  document.getElementById("modeParallel").addEventListener("click", function(){ mode="parallel"; });
+
+  var r1 = document.getElementById("r1Slider"), r2 = document.getElementById("r2Slider"), r3 = document.getElementById("r3Slider");
+  var r1v = document.getElementById("r1Val"), r2v = document.getElementById("r2Val"), r3v = document.getElementById("r3Val");
+  var reqOut = document.getElementById("reqOut"), itotOut = document.getElementById("itotOut");
+  var SUPPLY = 12;
+
+  function zigzag(ctx, x0, y0, x1, y1, label){
+    ctx.strokeStyle="#D6D6D6"; ctx.lineWidth=2;
+    var segs=6;
+    ctx.beginPath();
+    ctx.moveTo(x0,y0);
+    for(var i=0;i<segs;i++){
+      var frac=(i+0.5)/segs;
+      var x = x0 + (x1-x0)*frac;
+      var y = y0 + (y1-y0)*frac + ((i%2===0)? -7:7)*(Math.abs(x1-x0)>Math.abs(y1-y0)?1:0);
+      var yy = (Math.abs(x1-x0)>Math.abs(y1-y0)) ? y : y0 + (y1-y0)*frac;
+      var xx = (Math.abs(x1-x0)>Math.abs(y1-y0)) ? x : x0 + (x1-x0)*frac + ((i%2===0)? -7:7);
+      ctx.lineTo(xx,yy);
+    }
+    ctx.lineTo(x1,y1);
+    ctx.stroke();
+    ctx.fillStyle="#D6D6D6"; ctx.font="11px Segoe UI"; ctx.textAlign="center";
+    if(Math.abs(x1-x0) > Math.abs(y1-y0)){
+      ctx.fillText(label, (x0+x1)/2, y0-14);
+    } else {
+      ctx.fillText(label, x0-20, (y0+y1)/2);
+    }
+  }
+
+  function draw(){
+    var w = canvas.parentElement.clientWidth, h = 240;
+    ctx.clearRect(0,0,w,h);
+
+    var R1 = parseFloat(r1.value), R2 = parseFloat(r2.value), R3 = parseFloat(r3.value);
+    r1v.textContent = R1+"Ω"; r2v.textContent = R2+"Ω"; r3v.textContent = R3+"Ω";
+
+    var Req, Itot;
+
+    if(mode === "series"){
+      Req = R1+R2+R3;
+      Itot = SUPPLY/Req;
+      var left=50, right=w-50, y=120;
+      ctx.strokeStyle="#D6D6D6"; ctx.lineWidth=2;
+      ctx.beginPath(); ctx.moveTo(left,y); ctx.lineTo(left+30,y); ctx.stroke();
+      zigzag(ctx,left+30,y,left+30+(right-left-60)/3,y,"R1="+R1);
+      var m1 = left+30+(right-left-60)/3;
+      zigzag(ctx,m1,y,m1+(right-left-60)/3,y,"R2="+R2);
+      var m2 = m1+(right-left-60)/3;
+      zigzag(ctx,m2,y,right-30,y,"R3="+R3);
+      ctx.beginPath(); ctx.moveTo(right-30,y); ctx.lineTo(right,y); ctx.stroke();
+      // battery
+      ctx.beginPath(); ctx.moveTo(left,y); ctx.lineTo(left,y+50); ctx.lineTo(right,y+50); ctx.lineTo(right,y); ctx.stroke();
+      drawBattery(ctx,(left+right)/2, y+50);
+
+      var currentBars = [Itot, Itot, Itot];
+      drawBars(ctx, w, ["I in R1","I in R2","I in R3"], currentBars, "A");
+    } else {
+      var invReq = 1/R1+1/R2+1/R3;
+      Req = 1/invReq;
+      Itot = SUPPLY/Req;
+      var i1=SUPPLY/R1, i2=SUPPLY/R2, i3=SUPPLY/R3;
+      var left2=60, right2=w-60, top=40, bottom=140;
+      ctx.strokeStyle="#D6D6D6"; ctx.lineWidth=2;
+      ctx.beginPath(); ctx.moveTo(left2,top); ctx.lineTo(right2,top); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(left2,bottom); ctx.lineTo(right2,bottom); ctx.stroke();
+      var xs=[left2+(right2-left2)*0.2,left2+(right2-left2)*0.5,left2+(right2-left2)*0.8];
+      var labels=["R1="+R1,"R2="+R2,"R3="+R3];
+      xs.forEach(function(x,i){
+        ctx.beginPath(); ctx.moveTo(x,top); ctx.lineTo(x,top+18); ctx.stroke();
+        zigzag(ctx,x,top+18,x,bottom-18,labels[i]);
+        ctx.beginPath(); ctx.moveTo(x,bottom-18); ctx.lineTo(x,bottom); ctx.stroke();
+      });
+      ctx.beginPath(); ctx.moveTo(left2,bottom); ctx.lineTo(left2,bottom+30); ctx.lineTo(right2,bottom+30); ctx.lineTo(right2,bottom); ctx.stroke();
+      drawBattery(ctx,(left2+right2)/2, bottom+30);
+
+      drawBars(ctx, w, ["I in R1","I in R2","I in R3"], [i1,i2,i3], "A");
+    }
+
+    function drawBattery(ctx,x,y){
+      ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(x-10,y-8); ctx.lineTo(x+10,y-8); ctx.stroke();
+      ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(x-6,y+8); ctx.lineTo(x+6,y+8); ctx.stroke();
+      ctx.fillStyle="#5B21B6"; ctx.font="bold 11px Segoe UI"; ctx.textAlign="center";
+      ctx.fillText("12 V supply", x, y+26);
+    }
+
+    function drawBars(ctx, w, labels, values, unit){
+      var baseY = 220, maxBarH = 40, maxV = Math.max.apply(null, values.concat([0.1]));
+      var bw = 44, gap = 20;
+      var startX = w/2 - (labels.length*(bw+gap))/2;
+      labels.forEach(function(lab,i){
+        var bh = (values[i]/maxV)*maxBarH;
+        var x = startX + i*(bw+gap);
+        ctx.fillStyle="#DCC9FF";
+        ctx.fillRect(x, baseY-maxBarH, bw, maxBarH);
+        ctx.fillStyle="#7C3AED";
+        ctx.fillRect(x, baseY-bh, bw, bh);
+        ctx.fillStyle="#D6D6D6"; ctx.font="10px Segoe UI"; ctx.textAlign="center";
+        ctx.fillText(lab, x+bw/2, baseY+12);
+        ctx.fillText(values[i].toFixed(2)+unit, x+bw/2, baseY-bh-4);
+      });
+    }
+
+    reqOut.textContent = Req.toFixed(2)+" Ω";
+    itotOut.textContent = Itot.toFixed(2)+" A";
+
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+
+</body>
+</html>
